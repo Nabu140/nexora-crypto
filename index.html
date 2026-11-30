@@ -171,5 +171,61 @@ Explore emerging crypto technologies and discover projects worth researching.
 <p>Educational Platform | Not Financial Advice</p>
 </footer>
 
-</body>
+<<section id="live-prices" style="background:#101010;color:#fff;padding:25px 15px;margin:25px auto;border:1px solid #c9a44c;border-radius:15px;max-width:900px;">
+  <h2 style="color:#d6b45c;text-align:center;">LIVE CRYPTO PRICES</h2>
+  <p style="text-align:center;color:#aaa;">Live market prices · USDT</p>
+
+  <div id="price-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
+    <p>Loading prices...</p>
+  </div>
+
+  <p id="price-status" style="text-align:center;color:#aaa;font-size:12px;margin-top:18px;">Connecting...</p>
+  <p style="text-align:center;color:#888;font-size:11px;">Data source: Binance Public Market Data. Prices are for education only, not financial advice.</p>
+</section>
+
+<script>
+async function loadCryptoPrices() {
+  const list = document.getElementById("price-list");
+  const status = document.getElementById("price-status");
+
+  const coins = [
+    ["Bitcoin", "BTCUSDT"],
+    ["Ethereum", "ETHUSDT"],
+    ["Solana", "SOLUSDT"],
+    ["XRP", "XRPUSDT"],
+    ["TRON", "TRXUSDT"]
+  ];
+
+  try {
+    const symbols = JSON.stringify(coins.map(c => c[1]));
+    const url = "https://data-api.binance.vision/api/v3/ticker/price?symbols=" + encodeURIComponent(symbols);
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Price unavailable");
+
+    const data = await response.json();
+
+    list.innerHTML = coins.map(coin => {
+      const item = data.find(x => x.symbol === coin[1]);
+      const price = item ? Number(item.price).toLocaleString("en-US", {
+        maximumFractionDigits: 8
+      }) : "Unavailable";
+
+      return `
+        <div style="background:#1b1b1b;border:1px solid #66532c;border-radius:10px;padding:15px;text-align:center;">
+          <h3 style="color:#d6b45c;margin:5px;">${coin[0]}</h3>
+          <p style="font-size:17px;font-weight:bold;">$${price}</p>
+          <small style="color:#aaa;">${coin[1]}</small>
+        </div>`;
+    }).join("");
+
+    status.textContent = "Last updated: " + new Date().toLocaleTimeString();
+  } catch (error) {
+    status.textContent = "Price loading failed. Please try again.";
+  }
+}
+
+loadCryptoPrices();
+setInterval(loadCryptoPrices, 60000);
+</script>/body>
 </html>
