@@ -1,26 +1,314 @@
-tById("navLinks");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="NEXORA CRYPTO - Explore blockchain, Bitcoin, Ethereum and digital asset education.">
+<title>NEXORA CRYPTO | Beyond Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{--bg:#08090b;--panel:#101216;--card:#14171c;--gold:#d9bd80;--gold2:#f1dfb5;--text:#f4f1e9;--muted:#96989d;--line:rgba(217,189,128,.17)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+.gold{color:var(--gold)}
+section{padding:100px 0}
+.section-tag{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:17px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);line-height:1.15;margin-bottom:17px}
+.section-desc{color:var(--muted);max-width:620px;line-height:1.8;font-size:14px}
+header{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(8,9,11,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Playfair Display',serif;font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:12px;color:#c6c4be;transition:.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn{border:1px solid var(--gold);padding:11px 18px;color:var(--gold)!important;border-radius:4px}
+.menu-btn{display:none;background:none;border:0;color:var(--gold);font-size:27px;cursor:pointer}
+.hero{min-height:760px;padding-top:155px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 42%,rgba(190,151,82,.13),transparent 35%),linear-gradient(120deg,#08090b,#0d0e11 65%,#11100d)}
+.hero:before{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(217,189,128,.09);border-radius:50%;right:-130px;top:100px;box-shadow:0 0 100px rgba(217,189,128,.06)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,7vw,82px);line-height:1.05;margin:20px 0}
+.hero h1 span{color:var(--gold);display:block}
+.hero p{color:var(--muted);line-height:1.9;max-width:510px;font-size:15px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.btn{padding:15px 23px;display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;border-radius:3px;transition:.3s}
+.btn-gold{background:linear-gradient(120deg,#b9985d,#efdbac);color:#111}
+.btn-outline{border:1px solid var(--line);color:var(--gold)}
+.btn:hover{transform:translateY(-4px)}
+.hero-visual{min-height:390px;display:grid;place-items:center;position:relative}
+.orb{width:270px;height:270px;border-radius:50%;display:grid;place-items:center;font-size:115px;color:#e9cc8c;background:radial-gradient(circle at 35% 25%,#5d5039,#17130d 58%,#080808);border:1px solid rgba(241,223,181,.55);box-shadow:0 0 35px rgba(217,189,128,.18),inset 0 0 35px rgba(217,189,128,.12);animation:float 5s ease-in-out infinite}
+.orb:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(217,189,128,.22);border-radius:50%}
+.orb-label{position:absolute;bottom:12px;padding:12px 20px;background:rgba(20,23,28,.85);border:1px solid var(--line);color:var(--gold);font-size:11px;letter-spacing:3px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-17px)}}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0c0e11}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:30px 15px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{display:block;font-family:'Playfair Display',serif;font-size:30px;color:var(--gold)}
+.stat span{color:var(--muted);font-size:11px;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:45px}
+.card{background:linear-gradient(145deg,#171a1f,#0e1013);border:1px solid var(--line);border-radius:9px;padding:30px;transition:.35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-7px);border-color:rgba(217,189,128,.55);box-shadow:0 15px 45px rgba(0,0,0,.25)}
+.card-icon{width:53px;height:53px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--gold);font-size:23px;margin-bottom:24px}
+.card h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:13px;line-height:1.8}
+.card a{display:inline-block;color:var(--gold);margin-top:23px;font-size:12px}
+.about{background:linear-gradient(110deg,#111318,#0b0c0e)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-art{min-height:350px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;background:radial-gradient(circle,rgba(217,189,128,.13),transparent 60%),#0d0f12}
+.about-art span{font-size:100px;color:var(--gold);text-shadow:0 0 45px rgba(217,189,128,.35)}
+.about-list{margin-top:27px}
+.about-list div{padding:13px 0;border-bottom:1px solid var(--line);color:#d6d3ca;font-size:13px}
+.about-list b{color:var(--gold);margin-right:10px}
+.security-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;margin-top:40px}
+.security-item{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:25px}
+.security-item h3{font-size:16px;margin-bottom:9px;color:var(--gold2)}
+.security-item p{color:var(--muted);font-size:13px;line-height:1.8}
+.faq-wrap{max-width:800px;margin-top:40px}
+details{background:var(--card);border:1px solid var(--line);margin-bottom:12px;border-radius:5px;padding:20px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--gold2)}
+details p{color:var(--muted);line-height:1.8;font-size:13px;padding-top:16px}
+.cta{text-align:center;background:radial-gradient(ellipse at center,rgba(217,189,128,.13),transparent 65%),#0e1013;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cta .section-desc{margin:0 auto}
+footer{padding:55px 0 25px;background:#070809}
+.footer-top{display:flex;justify-content:space-between;gap:35px;flex-wrap:wrap;padding-bottom:35px;border-bottom:1px solid var(--line)}
+.footer-text{max-width:350px;color:var(--muted);font-size:13px;line-height:1.8;margin-top:13px}
+.footer-links h4{color:var(--gold);margin-bottom:17px;font-size:13px}
+.footer-links a{display:block;color:var(--muted);font-size:12px;margin:11px 0}
+.footer-links a:hover{color:var(--gold)}
+.copyright{text-align:center;color:#777;font-size:11px;padding-top:23px}
+.disclaimer{margin-top:20px;padding:15px;background:#101216;border:1px solid var(--line);border-radius:5px;color:#92949a;font-size:11px;line-height:1.8}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:78px;left:0;width:100%;padding:25px 5%;background:#0c0e11;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:23px}
+.nav-links.open{display:flex}
+.hero{min-height:auto;padding:140px 0 75px}
+.hero-grid,.about-grid{grid-template-columns:1fr}
+.hero-visual{min-height:330px}
+.orb{width:210px;height:210px;font-size:85px}
+.orb:after{width:270px;height:270px}
+.cards{grid-template-columns:1fr}
+.security-grid{grid-template-columns:1fr}
+section{padding:75px 0}
+}
+@media(max-width:480px){
+.stats-grid{grid-template-columns:1fr}
+.stat{border-right:0;border-bottom:1px solid var(--line)}
+.stat:last-child{border-bottom:0}
+.hero h1{font-size:49px}
+.card{padding:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container nav">
+<a href="#home" class="logo">NEXORA<span>.</span></a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+<nav class="nav-links" id="navLinks">
+<a href="#home">HOME</a>
+<a href="#academy">ACADEMY</a>
+<a href="#about">ABOUT</a>
+<a href="#security">SECURITY</a>
+<a href="#faq">FAQ</a>
+<a href="#academy" class="nav-btn">EXPLORE</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="section-tag">THE FUTURE IS DIGITAL</div>
+<h1>Beyond <span>Digital.</span></h1>
+<p>Discover the world of cryptocurrency, blockchain technology and the digital economy. Learn the fundamentals and explore the future with NEXORA.</p>
+<div class="hero-actions">
+<a href="#academy" class="btn btn-gold">EXPLORE ACADEMY</a>
+<a href="#about" class="btn btn-outline">DISCOVER NEXORA</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="orb">₿</div>
+<div class="orb-label">NEXORA DIGITAL WORLD</div>
+</div>
+</div>
+</section>
+
+<div class="stats">
+<div class="container stats-grid">
+<div class="stat"><strong>21 Million</strong><span>BITCOIN MAX SUPPLY</span></div>
+<div class="stat"><strong>2009</strong><span>BITCOIN ORIGIN YEAR</span></div>
+<div class="stat"><strong>24 / 7</strong><span>BLOCKCHAIN NETWORKS</span></div>
+</div>
+</div>
+
+<section id="academy">
+<div class="container">
+<div class="section-tag">LEARN & DISCOVER</div>
+<h2 class="section-title">Explore The <span class="gold">Academy</span></h2>
+<p class="section-desc">Build your understanding of digital technology through simple educational guides and essential concepts.</p>
+<div class="cards">
+<article class="card reveal">
+<div class="card-icon">₿</div>
+<h3>Bitcoin</h3>
+<p>Understand Bitcoin, its origin, decentralized network and the idea behind digital money.</p>
+<a href="https://bitcoin.org/en/" target="_blank" rel="noopener">LEARN MORE ↗</a>
+</article>
+<article class="card reveal">
+<div class="card-icon">◆</div>
+<h3>Ethereum</h3>
+<p>Explore smart contracts, decentralized applications and the Ethereum ecosystem.</p>
+<a href="https://ethereum.org/en/" target="_blank" rel="noopener">LEARN MORE ↗</a>
+</article>
+<article class="card reveal">
+<div class="card-icon">⛓</div>
+<h3>Blockchain</h3>
+<p>Learn how distributed ledgers record information and help networks work together.</p>
+<a href="https://ethereum.org/en/developers/docs/intro-to-ethereum/" target="_blank" rel="noopener">LEARN MORE ↗</a>
+</article>
+<article class="card reveal">
+<div class="card-icon">◈</div>
+<h3>Decentralization</h3>
+<p>Discover how decentralized systems distribute control across a network.</p>
+<a href="https://bitcoin.org/en/" target="_blank" rel="noopener">LEARN MORE ↗</a>
+</article>
+<article class="card reveal">
+<div class="card-icon">▣</div>
+<h3>Crypto Wallets</h3>
+<p>Understand public addresses, private keys and responsible wallet security.</p>
+<a href="https://ethereum.org/en/wallets/" target="_blank" rel="noopener">LEARN MORE ↗</a>
+</article>
+<article class="card reveal">
+<div class="card-icon">◎</div>
+<h3>Digital Assets</h3>
+<p>Explore digital assets, tokens and the technology behind digital ownership.</p>
+<a href="https://ethereum.org/en/" target="_blank" rel="noopener">LEARN MORE ↗</a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-grid">
+<div class="about-art reveal"><span>✧</span></div>
+<div>
+<div class="section-tag">OUR IDENTITY</div>
+<h2 class="section-title">Welcome to <span class="gold">NEXORA</span></h2>
+<p class="section-desc">NEXORA CRYPTO is an educational platform created to make digital technology easier to understand. Our goal is to help curious minds explore blockchain, cryptocurrency and the evolving digital world.</p>
+<div class="about-list">
+<div><b>✦</b> Simple educational resources</div>
+<div><b>✦</b> Technology-focused learning</div>
+<div><b>✦</b> Responsible digital awareness</div>
+<div><b>✦</b> A clean and accessible experience</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="security">
+<div class="container">
+<div class="section-tag">STAY INFORMED</div>
+<h2 class="section-title">Digital <span class="gold">Security</span></h2>
+<p class="section-desc">Understanding online safety is an important part of learning about digital assets and technology.</p>
+<div class="security-grid">
+<div class="security-item reveal"><h3>01. Protect Your Keys</h3><p>Never share private keys or recovery phrases with anyone. Keep sensitive information secure.</p></div>
+<div class="security-item reveal"><h3>02. Verify Websites</h3><p>Check website addresses carefully. Avoid suspicious links and unknown downloads.</p></div>
+<div class="security-item reveal"><h3>03. Beware of Scams</h3><p>Be cautious of fake giveaways, guaranteed returns and messages asking for urgent action.</p></div>
+<div class="security-item reveal"><h3>04. Keep Learning</h3><p>Research unfamiliar technology and understand risks before making digital decisions.</p></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+<div class="section-tag">QUESTIONS & ANSWERS</div>
+<h2 class="section-title">Frequently Asked <span class="gold">Questions</span></h2>
+<div class="faq-wrap">
+<details><summary>What is NEXORA CRYPTO?</summary><p>NEXORA CRYPTO is an educational website about cryptocurrency, blockchain and digital technology.</p></details>
+<details><summary>Is cryptocurrency the same as blockchain?</summary><p>No. Blockchain is a type of technology. Cryptocurrencies are digital assets that can use blockchain networks.</p></details>
+<details><summary>Can cryptocurrency prices change?</summary><p>Yes. Digital asset prices can change significantly. Learning about risks is important.</p></details>
+<details><summary>Does NEXORA provide investment advice?</summary><p>No. NEXORA is an educational project and does not provide financial or investment advice.</p></details>
+<details><summary>Can beginners use this website?</summary><p>Yes. The content is designed to introduce basic concepts in an accessible way.</p></details>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container">
+<div class="section-tag">EXPLORE THE POSSIBILITIES</div>
+<h2 class="section-title">The Future Starts <span class="gold">With Knowledge.</span></h2>
+<p class="section-desc">Stay curious. Keep learning. Understand the technology shaping tomorrow.</p>
+<div class="hero-actions" style="justify-content:center">
+<a href="#academy" class="btn btn-gold">START EXPLORING</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-top">
+<div>
+<a href="#home" class="logo">NEXORA<span>.</span></a>
+<p class="footer-text">An educational journey into cryptocurrency, blockchain and the evolving digital world.</p>
+</div>
+<div class="footer-links">
+<h4>EXPLORE</h4>
+<a href="#home">Home</a>
+<a href="#academy">Academy</a>
+<a href="#about">About Us</a>
+</div>
+<div class="footer-links">
+<h4>RESOURCES</h4>
+<a href="https://bitcoin.org/" target="_blank" rel="noopener">Bitcoin.org</a>
+<a href="https://ethereum.org/" target="_blank" rel="noopener">Ethereum.org</a>
+<a href="#security">Security Guide</a>
+</div>
+</div>
+<div class="disclaimer"><strong class="gold">DISCLAIMER:</strong> NEXORA CRYPTO is an independent educational website. The information provided is for general educational purposes only and should not be considered financial, investment, legal or tax advice. Cryptocurrency and digital assets involve risk.</div>
+<div class="copyright">© <span id="year"></span> NEXORA CRYPTO. ALL RIGHTS RESERVED.</div>
+</div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
 
 menuBtn.addEventListener("click",()=>{
   navLinks.classList.toggle("open");
+  menuBtn.textContent=navLinks.classList.contains("open")?"×":"☰";
 });
 
 navLinks.querySelectorAll("a").forEach(link=>{
   link.addEventListener("click",()=>{
     navLinks.classList.remove("open");
+    menuBtn.textContent="☰";
   });
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent=new Date().getFullYear();
 
-updatePrices();
-updateChart();
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
 
-setInterval(updatePrices,60000);
-setInterval(updateChart,60000);
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
-
-</body
-  </html>;
-  }
-}
+</body>
+  </html>
