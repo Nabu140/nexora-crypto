@@ -2,77 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXORA CRYPTO</title>
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:#080b18;color:white;font-family:Arial}
-header{padding:20px;display:flex;justify-content:space-between;background:#11182b;position:sticky;top:0}
-.logo{font-size:23px;font-weight:bold;color:#38d9ff}
-nav a{color:white;text-decoration:none;margin-left:10px}
-.hero{text-align:center;padding:100px 15px;background:radial-gradient(circle,#30205c,#080b18)}
-h1{font-size:48px}
-span{color:#38d9ff}
-p{color:#b5bfd2;line-height:1.7}
-.btn{display:inline-block;background:linear-gradient(90deg,#087df5,#9333ea);padding:14px 25px;border-radius:9px;color:white;text-decoration:none}
-section{padding:55px 7%}
-h2{text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#151e35;padding:22px;border:1px solid #293956;border-radius:15px}
-.card p{font-size:14px}
-.card a{color:#38d9ff;text-decoration:none}
-.icon{font-size:35px}
-.about{text-align:center;background:#11182b}
-footer{text-align:center;padding:30px;background:#050812}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">NEXORA.</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#learn">Learn</a>
-<a href="#about">About</a>
-</nav>
-</header>
-
-<div class="hero" id="home">
-<p>THE FUTURE STARTS WITH KNOWLEDGE</p>
-<h1>Explore The<br><span>Crypto Universe.</span></h1>
-<p>Discover Bitcoin, Blockchain and Cryptocurrency.<br>Learn the technology shaping tomorrow.</p>
-<a class="btn" href="#learn">Start Learning →</a>
-</div>
-
-<section id="learn">
-<h2>Explore The Universe</h2>
-<p style="text-align:center">Your journey starts here.</p>
-<div class="grid">
-<div class="card"><div class="icon">₿</div><h3>Bitcoin</h3><p>Learn Bitcoin history and technology.</p><a href="#bitcoin">Explore →</a></div>
-<div class="card"><div class="icon">⛓️</div><h3>Blockchain</h3><p>Understand blockchain technology.</p><a href="#blockchain">Explore →</a></div>
-<div class="card"><div class="icon">🌐</div><h3>Altcoins</h3><p>Discover Ethereum, XRP and BNB.</p><a href="#altcoins">Explore →</a></div>
-<div class="card"><div class="icon">📊</div><h3>Trading</h3><p>Learn charts and market basics.</p><a href="#trading">Explore →</a></div>
-<div class="card"><div class="icon">🔐</div><h3>Security</h3><p>Learn wallet and account safety.</p><a href="#security">Explore →</a></div>
-<div class="card"><div class="icon">📚</div><h3>Dictionary</h3><p>Understand crypto terminology.</p><a href="#dictionary">Explore →</a></div>
-</div>
-</section>
-
-<section class="about" id="about">
-<h2>About NEXORA</h2>
-<p>NEXORA is a free educational platform. Our mission is to make cryptocurrency knowledge simple for everyone.</p>
-</section>
-
-<section id="bitcoin"><h2>Bitcoin</h2><p>Bitcoin is a decentralized digital currency.</p></section>
-<section id="blockchain"><h2>Blockchain</h2><p>Blockchain is a distributed digital record system.</p></section>
-<section id="altcoins"><h2>Altcoins</h2><p>Altcoins are cryptocurrencies other than Bitcoin.</p></section>
-<section id="trading"><h2>Trading Basics</h2><p>Learn market charts, volatility and financial risks.</p></section>
-<section id="security"><h2>Crypto Security</h2><p>Never share your password or recovery phrase.</p></section>
-<section id="dictionary"><h2>Crypto Dictionary</h2><p>BTC = Bitcoin | ETH = Ethereum | DeFi = Decentralized Finance.</p></section>
-
-<footer>
-<div class="logo">NEXORA CRYPTO</div>
-<p>Learn Today. Understand Tomorrow.</p>
-<p>© 2026 NEXORA CRYPTO</p>
-<p>Educational purposes only. Not financial advice.</p>
-</footer>
-</body>
-  </html>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#050505;
+ color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #292319;
+}
+.logo{
+ color:#d6b45c;
+ font-size:25px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+nav a{
+ color:#ccc;
+ text-decoration:none;
+ margin-left:18px;
+ font-size:13px;
+}
+.hero{
+ min-height:450px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:40px 20px;
+ background:radial-gradient(circle,#252016,#050505 65%);
+}
+.hero h1{
+ font-size:clamp(38px,8vw,65px);
+ color:#d6b45c;
+ letter-spacing:5px;
+}
+.hero p{
+ color:#aaa;
+ margin:20px 0;
+ line-height:1.8;
+}
+.btn{
+ display:inline-block;
+ padding:13px 25px;
+ border:1px solid #d6b45c;
+ color:#d6b45c;
+ text-decoration:none;
+ margin-top:12px;
+}
+section{padding:65px 8%}
+h2{
+ color:#d6b45c;
+ margin-bottom:22px;
+ font-size:27px;
+}
+.about p{
+ color:#aaa;
+ line-height:1.9;
+}
+.cards{
