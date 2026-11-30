@@ -1,498 +1,787 @@
+
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXORA CRYPTO</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080806">
+<meta name="description" content="NEXORA CRYPTO - Learn cryptocurrency, blockchain technology and digital asset security.">
+<title>NEXORA CRYPTO | Knowledge • Technology • Future</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080806;
+  --panel:#11110e;
+  --gold:#e8bd62;
+  --gold2:#b88b38;
+  --white:#f7f3e9;
+  --muted:#aaa394;
+  --border:rgba(232,189,98,.25);
+  --green:#36d69a;
+  --red:#ff7272;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-<section id="nexora-charts" style="background:#090909;color:white;padding:24px 15px;margin:25px auto;border:1px solid #b99543;border-radius:16px;max-width:1000px;">
-  <div style="text-align:center;">
-    <p style="color:#c9a44c;letter-spacing:3px;">NEXORA CRYPTO</p>
-    <h2 style="color:#e6c36b;">MARKET CHARTS</h2>
-    <p style="color:#aaa;font-size:13px;">24 Hour Price Movement · USDT</p>
-  </div>
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
 
-  <div id="nexora-chart-list" style="display:grid;gap:20px;margin-top:22px;">
-    <p style="color:#aaa;text-align:center;">Loading market charts...</p>
-  </div>
-  <p id="nexora-chart-status" style="text-align:center;color:#aaa;font-size:12px;margin-top:18px;">Connecting to market data...</p>
-  <p style="text-align:center;color:#777;font-size:11px;">Source: Binance Public Market Data · Educational use only</p>
-</section>
+.container{
+  width:min(1160px,92%);
+  margin:auto;
+}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
 
-<script>
-(async function(){
-  const coins = [
-    {name:"Bitcoin",symbol:"BTCUSDT"},
-    {name:"Ethereum",symbol:"ETHUSDT"},
-    {name:"Solana",symbol:"SOLUSDT"}
-  ];
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,8,6,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--gold);
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.logo-mark{
+  font-size:36px;
+  border:2px solid var(--gold);
+  width:45px;height:45px;
+  display:grid;place-items:center;
+  border-radius:12px 12px 4px 4px;
+}
+.logo small{
+  display:block;
+  font-size:10px;
+  letter-spacing:5px;
+}
+.nav-links{
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+.nav-links a{
+  color:#d8d2c5;
+  font-size:13px;
+  transition:.25s;
+}
+.nav-links a:hover{color:var(--gold)}
+.menu-btn{
+  display:none;
+  color:var(--gold);
+  background:none;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:8px;
+}
 
-  const list = document.getElementById("nexora-chart-list");
-  const status = document.getElementById("nexora-chart-status");
+.hero{
+  position:relative;
+  overflow:hidden;
+  padding:100px 0 85px;
+  background:
+    radial-gradient(ellipse at 75% 40%,rgba(184,139,56,.18),transparent 45%),
+    linear-gradient(120deg,#080806,#151108 55%,#080806);
+  border-bottom:1px solid var(--border);
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:340px;height:340px;
+  right:8%;top:10%;
+  border:1px solid rgba(232,189,98,.15);
+  border-radius:50%;
+  box-shadow:0 0 80px rgba(232,189,98,.08),
+             inset 0 0 60px rgba(232,189,98,.08);
+  pointer-events:none;
+}
+.hero-content{
+  position:relative;
+  z-index:1;
+  max-width:720px;
+}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:5px;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(45px,8vw,86px);
+  line-height:1.02;
+  letter-spacing:3px;
+  font-weight:900;
+}
+.hero h1 span{
+  display:block;
+  background:linear-gradient(90deg,#fff1c7,#e8bd62,#a87925);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p{
+  max-width:590px;
+  margin:25px 0 30px;
+  color:#c4bdae;
+  font-size:16px;
+}
+.btn{
+  display:inline-block;
+  padding:13px 23px;
+  border-radius:7px;
+  background:linear-gradient(110deg,#b88b38,#f4d58e);
+  color:#171108;
+  font-size:13px;
+  font-weight:800;
+  border:1px solid #f1d28b;
+  transition:.25s;
+}
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px #c99c4540;
+}
+.btn-outline{
+  background:transparent;
+  color:var(--gold);
+  margin-left:10px;
+}
+.hero-note{
+  color:#8d8068;
+  letter-spacing:3px;
+  font-size:10px;
+  margin-top:34px;
+}
 
-  function makeCard(coin, prices) {
-    const width = 320, height = 120, pad = 8;
-    const min = Math.min(...prices);
-    const max = Math.max(...prices);
-    const range = max - min || 1;
+.section{padding:75px 0}
+.section-heading{
+  text-align:center;
+  margin-bottom:36px;
+}
+.section-heading .eyebrow{margin-bottom:8px}
+.section-heading h2{
+  color:var(--gold);
+  font-size:clamp(25px,4vw,36px);
+}
+.section-heading p{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:8px;
+}
 
-    const points = prices.map((p,i) => {
-      const x = pad + i * (width - pad*2) / (prices.length-1);
-      const y = height-pad - ((p-min)/range)*(height-pad*2);
-      return `${x},${y}`;
-    }).join(" ");
+.panel{
+  background:linear-gradient(145deg,#15140f,#0d0d0b);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  transition:.25s;
+}
+.panel:hover{
+  border-color:#c99b4c;
+  transform:translateY(-3px);
+}
+.panel h3{color:var(--gold);font-size:17px}
+.panel p{color:var(--muted);font-size:13px;margin-top:10px}
 
-    const last = prices[prices.length-1];
-    const first = prices[0];
-    const change = ((last-first)/first)*100;
-    const movementColor = change >= 0 ? "#39c98a" : "#ff6868";
+.price-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+.price-card{
+  background:#11110e;
+  border:1px solid var(--border);
+  padding:18px 13px;
+  border-radius:12px;
+}
+.coin-name{color:#ddd;font-size:13px;font-weight:bold}
+.coin-symbol{color:#928977;font-size:11px}
+.coin-price{
+  color:var(--white);
+  font-size:18px;
+  font-weight:bold;
+  margin:12px 0 4px;
+  overflow-wrap:anywhere;
+}
+.coin-change{font-size:12px}
+.up{color:var(--green)}
+.down{color:var(--red)}
 
-    return `
-      <div style="background:#171717;border:1px solid #66532c;border-radius:12px;padding:16px;">
-        <h3 style="color:#e6c36b;margin:0 0 8px;">${coin.name}</h3>
-        <p style="font-size:20px;font-weight:bold;margin:5px 0;">$${last.toLocaleString("en-US",{maximumFractionDigits:8})}</p>
-        <p style="color:${movementColor};font-size:13px;">24H change: ${change.toFixed(2)}%</p>
-        <svg viewBox="0 0 320 120" style="width:100%;height:auto;" role="img" aria-label="${coin.name} 24 hour price chart">
-          <polyline points="${points}" fill="none" stroke="${movementColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <p style="color:#888;font-size:11px;margin:0;">Last 24 hourly price points</p>
-      </div>`;
+.market-layout{
+  display:grid;
+  grid-template-columns:1.7fr 1fr;
+  gap:18px;
+}
+.chart-box{min-width:0}
+.chart-title{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+.chart-title h3{color:var(--gold)}
+.chart-coin{
+  color:var(--gold);
+  background:#242015;
+  border:1px solid var(--border);
+  padding:7px 12px;
+  border-radius:7px;
+  font-size:12px;
+}
+.chart-svg{width:100%;height:auto;display:block}
+.chart-status{font-size:11px;color:var(--muted);margin-top:10px}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.stat{
+  padding:17px 12px;
+  border-radius:10px;
+  background:#19170f;
+  border:1px solid #59451f;
+}
+.stat span{color:var(--muted);font-size:11px}
+.stat strong{
+  display:block;
+  color:var(--gold);
+  font-size:21px;
+  margin-top:6px;
+}
+
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.icon{
+  font-size:28px;
+  margin-bottom:13px;
+}
+.panel .card-link{
+  display:inline-block;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  margin-top:18px;
+}
+.card-link:hover{text-decoration:underline}
+
+.security-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+}
+.security-item{
+  text-align:center;
+  padding:20px 12px;
+  background:#11110e;
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.security-item b{display:block;color:var(--gold);font-size:13px}
+.security-item span{font-size:24px;display:block;margin-bottom:10px}
+
+.about-box{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+.about-art{
+  min-height:230px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  border:1px solid var(--border);
+  background:
+    radial-gradient(circle,#5b421b55,transparent 65%),
+    #11110e;
+  font-size:85px;
+  color:var(--gold);
+}
+.disclaimer{
+  margin-top:25px;
+  padding:17px;
+  border:1px solid #725c31;
+  border-radius:10px;
+  background:#15120b;
+  color:#c9b990;
+  font-size:12px;
+}
+
+footer{
+  border-top:1px solid var(--border);
+  background:#090907;
+  padding:35px 0 20px;
+}
+.footer-top{
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+.footer-links{
+  display:flex;
+  gap:17px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:12px;
+}
+.footer-bottom{
+  border-top:1px solid #282319;
+  margin-top:25px;
+  padding-top:18px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  color:#857d6e;
+  font-size:11px;
+}
+
+@media(max-width:850px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:76px;left:0;right:0;
+    padding:20px;
+    background:#0d0c09;
+    border-bottom:1px solid var(--border);
+    flex-direction:column;
+    align-items:flex-start;
   }
-
-  async function loadCharts(){
-    try {
-      const results = await Promise.all(coins.map(async coin => {
-        const url = "https://data-api.binance.vision/api/v3/klines?symbol=" + coin.symbol + "&interval=1h&limit=24";
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("Market data unavailable");
-        const data = await response.json();
-        return {coin, prices:data.map(row => Number(row[4]))};
-      }));
-
-      list.innerHTML = results.map(item => makeCard(item.coin,item.prices)).join("");
-      status.textContent = "Updated: " + new Date().toLocaleTimeString();
-    } catch(error) {
-      status.textContent = "Charts could not load. Please try again later.";
-    }
-  }
-
-  await loadCharts();
-  setInterval(loadCharts,60000);
-})();
-</script>{background:#050505;color:#eee;font-family:Inter,'Noto Sans Bengali',sans-serif}
-header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:#080808;border-bottom:1px solid #332817;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;color:#d6b45c;font-weight:800;letter-spacing:3px}
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{color:#ccc;text-decoration:none;font-size:12px}
-.hero{text-align:center;padding:110px 20px;background:radial-gradient(ellipse,#302515,#050505 70%)}
-.hero h1{font-size:clamp(35px,8vw,65px);color:#d6b45c;letter-spacing:4px}
-.hero p{color:#bbb;line-height:2;margin:20px 0}
-.btn{display:inline-block;padding:13px 24px;border:1px solid #d6b45c;color:#d6b45c;text-decoration:none;margin-top:12px}
-section{padding:65px 7%}
-.tag{font-size:12px;letter-spacing:3px;color:#d6b45c;margin-bottom:12px}
-h2{color:#d6b45c;font-size:27px;margin-bottom:23px}
-.desc{color:#aaa;line-height:2}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#111;border:1px solid #392f1e;padding:24px;border-radius:10px}
-.card h3{color:#d6b45c;margin-bottom:13px}
-.card p{color:#aaa;font-size:14px;line-height:1.9}
-.card small{color:#b99b56;display:block;margin-bottom:12px}
-.gem{border-color:#725a2c;background:linear-gradient(145deg,#17130b,#101010)}
-.gem h3{font-size:19px}
-.notice{background:#17130b;border-left:3px solid #d6b45c;padding:18px;color:#bbb;line-height:1.9;margin-top:25px;font-size:13px}
-footer{text-align:center;padding:35px 15px;border-top:1px solid #332817;color:#888;line-height:2;font-size:13px}
-@media(max-width:500px){header{padding:16px 5%}nav{gap:12px}section{padding:48px 6%}}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  .price-grid{grid-template-columns:repeat(2,1fr)}
+  .market-layout{grid-template-columns:1fr}
+  .security-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .hero{padding:75px 0}
+  .hero h1{font-size:48px}
+  .hero p{font-size:14px}
+  .cards-grid{grid-template-columns:1fr}
+  .about-box{grid-template-columns:1fr}
+  .about-art{min-height:170px}
+  .price-card{padding:14px 10px}
+  .coin-price{font-size:16px}
+  .section{padding:55px 0}
+  .btn-outline{margin:12px 0 0}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">NEXORA.</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#learn">Learn</a>
-<a href="#gems">Gem Hunter</a>
-<a href="#security">Security</a>
-</nav>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <span class="logo-mark">N</span>
+      <span>NEXORA<small>CRYPTO</small></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#prices">Live Prices</a>
+      <a href="#markets">Markets</a>
+      <a href="#academy">Education</a>
+      <a href="#security">Security</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰ Menu</button>
+  </div>
 </header>
 
-<div class="hero" id="home">
-<div class="tag">THE WORLD OF DIGITAL FINANCE</div>
-<h1>NEXORA CRYPTO</h1>
-<p>Explore Blockchain. Understand Crypto.<br>
-ক্রিপ্টো সম্পর্কে জানুন সহজ ভাষায়।</p>
-<a class="btn" href="#gems">EXPLORE GEM HUNTER</a>
-</div>
+<main>
 
-<section id="about">
-<div class="tag">WHO WE ARE</div>
-<h2>About Nexora</h2>
-<p class="desc">
-Welcome to NEXORA CRYPTO — a digital knowledge platform dedicated to cryptocurrency, blockchain and digital finance education.
-<br><br>
-আমাদের লক্ষ্য হলো সহজ বাংলা ও ইংরেজিতে ক্রিপ্টোকারেন্সি এবং ব্লকচেইন সম্পর্কে শিক্ষামূলক তথ্য তুলে ধরা।
-</p>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="eyebrow">KNOWLEDGE • TECHNOLOGY • FUTURE</div>
+      <h1>NEXORA <span>CRYPTO</span></h1>
+      <p>
+        Explore the world of cryptocurrency, blockchain technology
+        and digital innovation. Learn the fundamentals and understand
+        the technology shaping the digital world.
+      </p>
+      <a class="btn" href="#academy">EXPLORE ACADEMY →</a>
+      <a class="btn btn-outline" href="#markets">VIEW MARKETS</a>
+      <div class="hero-note">LEARN • DISCOVER • UNDERSTAND</div>
+    </div>
+  </div>
 </section>
 
-<section id="learn">
-<div class="tag">START LEARNING</div>
-<h2>Crypto Education</h2>
-<div class="cards">
-<div class="card">
-<h3>₿ Bitcoin</h3>
-<p>Bitcoin হলো একটি decentralized digital currency.</p>
-<a class="btn" href="https://bitcoin.org/en/" target="_blank">Learn More</a>
-</div>
-<div<style>
-/* NEXORA PREMIUM HERO */
-.nexora-hero {
-  min-height: 560px;
-  padding: 90px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 50% 40%, #5b421b55, transparent 60%),
-    linear-gradient(135deg, #050505, #11100c, #050505);
-  border-bottom: 1px solid #c99b3b55;
-  overflow: hidden;
-}
+<section class="section" id="prices">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">MARKET SNAPSHOT</div>
+      <h2>LIVE CRYPTO PRICES</h2>
+      <p>Public market data. Prices shown in USDT.</p>
+    </div>
 
-.nexora-hero .eyebrow {
-  color: #d6ad55;
-  letter-spacing: 5px;
-  font-size: 12px;
-  margin-bottom: 22px;
-}
-
-.nexora-hero h1 {
-  font-size: clamp(38px, 8vw, 76px);
-  font-weight: 900;
-  letter-spacing: 3px;
-  line-height: 1.15;
-  margin: 0;
-  background: linear-gradient(90deg,#fff1bd,#d6a943,#fff4ce);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.nexora-hero .hero-line {
-  width: 90px;
-  height: 3px;
-  background: #d6ad55;
-  margin: 28px auto;
-  box-shadow: 0 0 18px #d6ad55;
-}
-
-.nexora-hero p {
-  max-width: 620px;
-  color: #c8c4b9;
-  font-size: 16px;
-  line-height: 1.9;
-  margin: 0 auto 30px;
-}
-
-.nexora-hero .hero-btn {
-  display: inline-block;
-  padding: 14px 30px;
-  border: 1px solid #d6ad55;
-  border-radius: 5px;
-  color: #080808;
-  background: linear-gradient(100deg,#b88b32,#f5d98a);
-  text-decoration: none;
-  font-weight: 800;
-  letter-spacing: 1px;
-  transition: .3s;
-}
-
-.nexora-hero .hero-btn:hover {
-  box-shadow: 0 0 25px #d6ad5577;
-  transform: translateY(-3px);
-}
-
-.nexora-hero .hero-note {
-  margin-top: 25px;
-  color: #91866e;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-@media(max-width:600px) {
-  .nexora-hero { min-height: 480px; padding: 65px 18px; }
-  .nexora-hero p { font-size: 14px; }
-}
-</style>
-
-<section class="nexora-hero">
-  <div class="eyebrow">WELCOME TO THE FUTURE</div>
-  <h1>NEXORA<br>CRYPTO</h1>
-  <div class="hero-line"></div>
-  <p>
-    Explore the world of cryptocurrency, blockchain
-    technology and digital innovation.
-    Learn, discover and understand the future of finance.
-  </p>
-  <a class="hero-btn" href="#about">EXPLORE NOW</a>
-  <div class="hero-note">LEARN • EXPLORE • INNOVATE</div>
-</section>ss="card">
-<h3>Ethereum</h3>
-<p>Ethereum হলো smart contract এবং decentralized application-এর একটি blockchain platform.</p>
-<a class="btn" href="https://ethereum.org/en/learn/" target="_blank">Learn More</a>
-</div>
-<div class="card">
-<h3>Blockchain</h3>
-<p>Blockchain হলো একটি distributed digital ledger.</p>
-<a class="btn" href="https://www.ibm.com/think/topics/blockchain" target="_blank">Learn More</a>
-</div>
-<div class="card">
-<h3>Cryptocurrency</h3>
-<p>ডিজিটাল সম্পদ ও ক্রিপ্টো প্রযুক্তি সম্পর্কে জানুন।</p>
-<a class="btn" href="https://www.investor.gov/" target="_blank">Learn More</a>
-</div>
-</div>
+    <div class="price-grid" id="priceGrid">
+      <div class="price-card">Bitcoin <p class="muted">Loading...</p></div>
+      <div class="price-card">Ethereum <p class="muted">Loading...</p></div>
+      <div class="price-card">Solana <p class="muted">Loading...</p></div>
+      <div class="price-card">XRP <p class="muted">Loading...</p></div>
+      <div class="price-card">TRON <p class="muted">Loading...</p></div>
+    </div>
+    <p class="chart-status" id="priceStatus">Connecting to public market data...</p>
+  </div>
 </section>
 
-<section id="gems">
-<div class="tag">DISCOVER & RESEARCH</div>
-<h2>💎 NEXORA GEM HUNTER</h2>
-<p class="desc">
-Explore emerging crypto technologies and discover projects worth researching.
-<br>
-নতুন ক্রিপ্টো প্রজেক্ট, প্রযুক্তি ও বাজারের সম্ভাবনা সম্পর্কে জানুন।
-</p>
+<section class="section" id="markets">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">MARKET INFORMATION</div>
+      <h2>NEXORA MARKET CHARTS</h2>
+      <p>Explore recent hourly price history.</p>
+    </div>
 
-<div class="cards" style="margin-top:25px">
-<div class="card gem">
-<small>01 / AI TECHNOLOGY</small>
-<h3>AI Tokens</h3>
-<p>Artificial Intelligence এবং blockchain প্রযুক্তির সমন্বয়ে তৈরি প্রজেক্ট সম্পর্কে গবেষণা করুন।</p>
-</div>
+    <div class="market-layout">
+      <div class="panel chart-box">
+        <div class="chart-title">
+          <h3>24 HOUR PRICE HISTORY</h3>
+          <span class="chart-coin" id="chartCoin">BTC / USDT</span>
+        </div>
 
-<div class="card gem">
-<small>02 / DECENTRALIZED FINANCE</small>
-<h3>DeFi Tokens</h3>
-<p>Decentralized Finance, lending এবং financial applications নিয়ে কাজ করা প্রজেক্ট সম্পর্কে জানুন।</p>
-</div>
+        <div id="chartArea">
+          <p class="muted">Loading chart...</p>
+        </div>
+        <p class="chart-status" id="chartStatus">Waiting for market data...</p>
+      </div>
 
-<div class="card gem">
-<small>03 / REAL WORLD ASSETS</small>
-<h3>RWA Tokens</h3>
-<p>বাস্তব সম্পদের ডিজিটাল প্রতিনিধিত্ব নিয়ে কাজ করা blockchain প্রজেক্ট সম্পর্কে জানুন।</p>
-</div>
-
-<div class="card gem">
-<small>04 / BLOCKCHAIN NETWORK</small>
-<h3>Layer 2 Tokens</h3>
-<p>Blockchain scalability এবং transaction efficiency বাড়ানোর প্রযুক্তি সম্পর্কে গবেষণা করুন।</p>
-</div>
-
-<div class="card gem">
-<small>05 / GAMING TECHNOLOGY</small>
-<h3>Gaming Tokens</h3>
-<p>Blockchain gaming এবং digital ownership নিয়ে তৈরি প্রজেক্ট সম্পর্কে জানুন।</p>
-</div>
-
-<div class="card gem">
-<small>06 / NEW TECHNOLOGY</small>
-<h3>Emerging Projects</h3>
-<p>নতুন blockchain technology, development activity এবং project adoption পর্যবেক্ষণ করুন।</p>
-</div>
-</div>
-
-<div class="notice">
-<strong style="color:#d6b45c">NEXORA RESEARCH NOTICE</strong>
-<br>
-এই বিভাগে কোনো টোকেনের দাম বাড়ার নিশ্চয়তা দেওয়া হয় না। কম দাম মানেই ভালো প্রজেক্ট নয়। Token-এর liquidity, supply, market cap, project utility এবং security যাচাই করা জরুরি। Pump-and-dump ও ভুয়া প্রচারণা থেকে সতর্ক থাকুন।
-</div>
+      <div class="panel">
+        <h3>MARKET OVERVIEW</h3>
+        <p>Understand important market concepts.</p>
+        <div class="stats-grid" style="margin-top:18px">
+          <div class="stat">
+            <span>Market Data</span>
+            <strong>Live</strong>
+          </div>
+          <div class="stat">
+            <span>Chart Period</span>
+            <strong>24H</strong>
+          </div>
+          <div class="stat">
+            <span>Data Type</span>
+            <strong>Public</strong>
+          </div>
+          <div class="stat">
+            <span>Platform</span>
+            <strong>NEXORA</strong>
+          </div>
+        </div>
+        <p style="margin-top:17px">
+          Market information is educational and may change quickly.
+          It should not be treated as a prediction.
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="security">
-<div class="tag">STAY INFORMED</div>
-<h2>Crypto Security</h2>
-<div class="cards">
-<div class="card">
-<h3>Wallet Safety</h3>
-<p>Wallet এবং private key নিরাপদ রাখার গুরুত্ব জানুন।</p>
-</div>
-<div class="card">
-<h3>Scam Awareness</h3>
-<p>ভুয়া ওয়েবসাইট, প্রতারণামূলক অফার ও সন্দেহজনক লিংক চিনুন।</p>
-</div>
-<div class="card">
-<h3>Risk Awareness</h3>
-<p>Crypto বাজারের ওঠানামা ও আর্থিক ঝুঁকি সম্পর্কে জানুন।</p>
-</div>
-</div>
+<section class="section" id="academy">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">BUILD YOUR KNOWLEDGE</div>
+      <h2>CRYPTO ACADEMY</h2>
+      <p>Start with the basics of digital technology.</p>
+    </div>
+
+    <div class="cards-grid">
+      <article class="panel">
+        <div class="icon">₿</div>
+        <h3>BITCOIN</h3>
+        <p>Learn what Bitcoin is, how it works and why it introduced a new form of digital money.</p>
+        <a class="card-link" href="https://bitcoin.org/en/" target="_blank" rel="noopener">OFFICIAL LEARNING RESOURCE ↗</a>
+      </article>
+
+      <article class="panel">
+        <div class="icon">◆</div>
+        <h3>ETHEREUM</h3>
+        <p>Discover smart contracts, decentralized applications and the Ethereum blockchain.</p>
+        <a class="card-link" href="https://ethereum.org/en/learn/" target="_blank" rel="noopener">LEARN ETHEREUM ↗</a>
+      </article>
+
+      <article class="panel">
+        <div class="icon">⛓</div>
+        <h3>BLOCKCHAIN</h3>
+        <p>Understand distributed ledgers, blocks, transactions and how blockchain technology works.</p>
+        <a class="card-link" href="https://ethereum.org/en/developers/docs/" target="_blank" rel="noopener">EXPLORE DOCUMENTATION ↗</a>
+      </article>
+
+      <article class="panel">
+        <div class="icon">◈</div>
+        <h3>DECENTRALIZATION</h3>
+        <p>Explore how decentralized networks operate without depending on one central authority.</p>
+      </article>
+
+      <article class="panel">
+        <div class="icon">◎</div>
+        <h3>CRYPTO WALLETS</h3>
+        <p>Learn the difference between public addresses, private keys and wallet security.</p>
+      </article>
+
+      <article class="panel">
+        <div class="icon">✦</div>
+        <h3>DIGITAL ASSETS</h3>
+        <p>Understand tokens, coins, stablecoins and the different types of digital assets.</p>
+      </article>
+    </div>
+  </div>
 </section>
+
+<section class="section" id="security">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">STAY INFORMED • STAY SAFE</div>
+      <h2>SECURITY FIRST</h2>
+      <p>Learn the basics of protecting your digital information.</p>
+    </div>
+
+    <div class="security-grid">
+      <div class="security-item">
+        <span>🔐</span>
+        <b>PRIVATE KEY SAFETY</b>
+      </div>
+      <div class="security-item">
+        <span>🛡️</span>
+        <b>SCAM AWARENESS</b>
+      </div>
+      <div class="security-item">
+        <span>🔎</span>
+        <b>VERIFY LINKS</b>
+      </div>
+      <div class="security-item">
+        <span>🔒</span>
+        <b>ACCOUNT SECURITY</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-box">
+      <div>
+        <div class="eyebrow">OUR STORY</div>
+        <h2 style="color:var(--gold);font-size:32px">ABOUT NEXORA</h2>
+        <p class="muted" style="margin-top:18px">
+          NEXORA CRYPTO is an independent educational platform
+          created to make cryptocurrency and blockchain concepts
+          easier to understand.
+        </p>
+        <p class="muted" style="margin-top:12px">
+          Our purpose is to share knowledge about digital technology,
+          market information and online security.
+        </p>
+        <p class="gold" style="margin-top:20px;font-weight:bold">
+          KNOWLEDGE • TECHNOLOGY • FUTURE
+        </p>
+      </div>
+
+      <div class="about-art">♛ N</div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>IMPORTANT DISCLAIMER</strong><br>
+      NEXORA CRYPTO is an educational information platform.
+      Nothing on this website is financial, investment or trading advice.
+      Cryptocurrency involves significant risks and prices can change rapidly.
+      Always do independent research and protect your personal information.
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
-<div class="logo">NEXORA CRYPTO</div>
-<p>Explore Knowledge. Discover Possibilities.</p>
-<p>© 2026 NEXORA CRYPTO</p>
-<p>Educational Platform | Not Financial Advice</p>
+  <div class="container">
+    <div class="footer-top">
+      <a href="#home" class="logo">
+        <span class="logo-mark">N</span>
+        <span>NEXORA<small>CRYPTO</small></span>
+      </a>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#academy">Academy</a>
+        <a href="#security">Security</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> NEXORA CRYPTO. All Rights Reserved.</span>
+      <span>Built for learning and knowledge.</span>
+    </div>
+  </div>
 </footer>
 
-<<section id="live-prices" style="background:#101010;color:#fff;padding:25px 15px;margin:25px auto;border:1px solid #c9a44c;border-radius:15px;max-width:900px;">
-  <h2 style="color:#d6b45c;text-align:center;">LIVE CRYPTO PRICES</h2>
-  <p style="text-align:center;color:#aaa;">Live market prices · USDT</p>
-
-  <div id="price-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
-    <p>Loading prices...</p>
-  </div>
-
-  <p id="price-status" style="text-align:center;color:#aaa;font-size:12px;margin-top:18px;">Connecting...</p>
-  <p style="text-align:center;color:#888;font-size:11px;">Data source: Binance Public Market Data. Prices are for education only, not financial advice.</p>
-</section>
-
 <script>
-async function loadCryptoPrices() {
-  const list = document.getElementById("price-list");
-  const status = document.getElementById("price-status");
+const coins = [
+  {name:"Bitcoin",symbol:"BTC",pair:"BTCUSDT"},
+  {name:"Ethereum",symbol:"ETH",pair:"ETHUSDT"},
+  {name:"Solana",symbol:"SOL",pair:"SOLUSDT"},
+  {name:"XRP",symbol:"XRP",pair:"XRPUSDT"},
+  {name:"TRON",symbol:"TRX",pair:"TRXUSDT"}
+];
 
-  const coins = [
-    ["Bitcoin", "BTCUSDT"],
-    ["Ethereum", "ETHUSDT"],
-    ["Solana", "SOLUSDT"],
-    ["XRP", "XRPUSDT"],
-    ["TRON", "TRXUSDT"]
-  ];
+const priceGrid = document.getElementById("priceGrid");
+const priceStatus = document.getElementById("priceStatus");
+const chartArea = document.getElementById("chartArea");
+const chartStatus = document.getElementById("chartStatus");
 
-  try {
-    const symbols = JSON.stringify(coins.map(c => c[1]));
-    const url = "https://data-api.binance.vision/api/v3/ticker/price?symbols=" + encodeURIComponent(symbols);
+function money(value){
+  return Number(value).toLocaleString("en-US",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:8
+  });
+}
 
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Price unavailable");
+async function updatePrices(){
+  try{
+    const response = await fetch(
+      "https://data-api.binance.vision/api/v3/ticker/24hr"
+    );
+    if(!response.ok) throw new Error("Price service unavailable");
 
     const data = await response.json();
 
-    list.innerHTML = coins.map(coin => {
-      const item = data.find(x => x.symbol === coin[1]);
-      const price = item ? Number(item.price).toLocaleString("en-US", {
-        maximumFractionDigits: 8
-      }) : "Unavailable";
+    priceGrid.innerHTML = coins.map(coin=>{
+      const item = data.find(x=>x.symbol===coin.pair);
+      if(!item) return `
+        <div class="price-card">
+          <div class="coin-name">${coin.name}</div>
+          <p class="muted">Data unavailable</p>
+        </div>`;
 
+      const change = Number(item.priceChangePercent);
       return `
-        <div style="background:#1b1b1b;border:1px solid #66532c;border-radius:10px;padding:15px;text-align:center;">
-          <h3 style="color:#d6b45c;margin:5px;">${coin[0]}</h3>
-          <p style="font-size:17px;font-weight:bold;">$${price}</p>
-          <small style="color:#aaa;">${coin[1]}</small>
+        <div class="price-card">
+          <div class="coin-name">${coin.name}</div>
+          <div class="coin-symbol">${coin.symbol} / USDT</div>
+          <div class="coin-price">$${money(item.lastPrice)}</div>
+          <div class="coin-change ${change>=0?"up":"down"}">
+            ${change>=0?"▲":"▼"} ${Math.abs(change).toFixed(2)}% (24H)
+          </div>
         </div>`;
     }).join("");
 
-    status.textContent = "Last updated: " + new Date().toLocaleTimeString();
-  } catch (error) {
-    status.textContent = "Price loading failed. Please try again.";
+    priceStatus.textContent =
+      "Last updated: "+new Date().toLocaleTimeString();
+  }catch(error){
+    priceStatus.textContent =
+      "Live prices are temporarily unavailable. Please refresh later.";
   }
 }
 
-loadCryptoPrices();
-setInterval(loadCryptoPrices, 60000);
-</script>/<section id="nexora-dashboard" style="background:linear-gradient(145deg,#080808,#17130b);color:white;padding:28px 16px;margin:25px auto;border:1px solid #b99543;border-radius:18px;max-width:1000px;font-family:Arial,sans-serif;">
+async function updateChart(){
+  try{
+    const response = await fetch(
+      "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=24"
+    );
+    if(!response.ok) throw new Error("Chart unavailable");
 
-  <div style="text-align:center;margin-bottom:25px;">
-    <p style="color:#c9a44c;letter-spacing:4px;font-size:12px;">NEXORA CRYPTO</p>
-    <h2 style="font-size:27px;color:#e6c36b;margin:8px;">MARKET DASHBOARD</h2>
-    <p style="color:#aaa;font-size:13px;">Explore the World of Digital Assets</p>
-  </div>
+    const data = await response.json();
+    const values = data.map(row=>Number(row[4]));
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const range = max-min || 1;
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;">
+    const points = values.map((price,index)=>{
+      const x = 5 + index*(390/(values.length-1));
+      const y = 120 - ((price-min)/range)*100;
+      return `${x},${y}`;
+    }).join(" ");
 
-    <div style="background:#201b10;border:1px solid #76602e;padding:18px;border-radius:12px;text-align:center;">
-      <div style="font-size:25px;">₿</div>
-      <h3 style="color:#e6c36b;">BITCOIN</h3>
-      <p style="color:#aaa;font-size:12px;">Digital Gold</p>
-    </div>
+    const last = values[values.length-1];
 
-    <div style="background:#201b10;border:1px solid #76602e;padding:18px;border-radius:12px;text-align:center;">
-      <div style="font-size:25px;">◆</div>
-      <h3 style="color:#e6c36b;">ETHEREUM</h3>
-      <p style="color:#aaa;font-size:12px;">Smart Contracts</p>
-    </div>
+    chartArea.innerHTML = `
+      <div style="font-size:23px;color:#e8bd62;font-weight:bold;margin-bottom:12px">
+        $${money(last)}
+      </div>
+      <svg class="chart-svg" viewBox="0 0 400 145" role="img"
+           aria-label="Bitcoin hourly price history">
+        <defs>
+          <linearGradient id="chartGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8bd62" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#e8bd62" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="5" y1="20" x2="395" y2="20" stroke="#393225"/>
+        <line x1="5" y1="70" x2="395" y2="70" stroke="#393225"/>
+        <line x1="5" y1="120" x2="395" y2="120" stroke="#393225"/>
+        <polygon points="5,120 ${points} 395,120"
+          fill="url(#chartGold)"/>
+        <polyline points="${points}" fill="none"
+          stroke="#e8bd62" stroke-width="2.8"
+          stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;color:#938976;font-size:10px">
+        <span>24 hours ago</span><span>Latest</span>
+      </div>`;
 
-    <div style="background:#201b10;border:1px solid #76602e;padding:18px;border-radius:12px;text-align:center;">
-      <div style="font-size:25px;">◎</div>
-      <h3 style="color:#e6c36b;">SOLANA</h3>
-      <p style="color:#aaa;font-size:12px;">Blockchain Network</p>
-    </div>
-
-  </div>
-
-  <div style="margin-top:22px;background:#171717;border:1px solid #76602e;border-radius:12px;padding:18px;">
-    <h3 style="color:#e6c36b;">✦ EXPLORE NEXORA</h3>
-    <p style="color:#ccc;line-height:1.8;font-size:14px;">
-      Discover cryptocurrency education, blockchain technology,
-      market information and digital asset security.
-    </p>
-    <a href="#learn" style="display:inline-block;background:#c9a44c;color:#080808;padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:bold;">START EXPLORING</a>
-  </div>
-
-  <p style="text-align:center;color:#a58b50;font-size:11px;margin-top:22px;letter-spacing:2px;">
-    KNOWLEDGE • TECHNOLOGY • FUTURE
-  </p>
-
-</section>>
-<<section id="nexora-charts" style="background:#090909;color:white;padding:24px 15px;margin:25px auto;border:1px solid #c9a44c;border-radius:16px;max-width:950px;">
-  <h2 style="text-align:center;color:#e6c36b;">NEXORA MARKET CHARTS</h2>
-  <p style="text-align:center;color:#aaa;">24 Hour Crypto Price History</p>
-  <div id="nexora-chart-list" style="display:grid;gap:20px;">
-    <p style="text-align:center;">Loading charts...</p>
-  </div>
-  <p id="nexora-chart-status" style="text-align:center;color:#aaa;font-size:12px;">Connecting...</p>
-</section>
-
-<script>
-(async function(){
-  const coins=[
-    {name:"Bitcoin",symbol:"BTCUSDT"},
-    {name:"Ethereum",symbol:"ETHUSDT"},
-    {name:"Solana",symbol:"SOLUSDT"}
-  ];
-
-  const list=document.getElementById("nexora-chart-list");
-  const status=document.getElementById("nexora-chart-status");
-
-  async function update(){
-    try{
-      const cards=await Promise.all(coins.map(async coin=>{
-        const url="https://data-api.binance.vision/api/v3/klines?symbol="+coin.symbol+"&interval=1h&limit=24";
-        const response=await fetch(url);
-        if(!response.ok) throw new Error("API error");
-        const data=await response.json();
-        const prices=data.map(row=>Number(row[4]));
-        const min=Math.min(...prices);
-        const max=Math.max(...prices);
-        const range=max-min||1;
-        const points=prices.map((p,i)=>{
-          const x=5+i*310/(prices.length-1);
-          const y=105-(p-min)/range*90;
-          return x+","+y;
-        }).join(" ");
-        const change=(prices[23]-prices[0])/prices[0]*100;
-        const color=change>=0?"#39c98a":"#ff6868";
-        return `
-          <div style="background:#171717;border:1px solid #66532c;border-radius:12px;padding:15px;">
-            <h3 style="color:#e6c36b;">${coin.name}</h3>
-            <p style="font-size:20px;font-weight:bold;">$${prices[23].toLocaleString("en-US",{maximumFractionDigits:8})}</p>
-            <p style="color:${color};">24H change: ${change.toFixed(2)}%</p>
-            <svg viewBox="0 0 320 115" style="width:100%;height:auto;">
-              <polyline points="${points}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-            </svg>
-            <small style="color:#999;">Last 24 hourly prices · USDT</small>
-          </div>`;
-      }));
-      list.innerHTML=cards.join("");
-      status.textContent="Updated: "+new Date().toLocaleTimeString();
-    }catch(e){
-      status.textContent="Chart loading failed. Please refresh later.";
-    }
+    chartStatus.textContent =
+      "Bitcoin (BTC/USDT) · 24 hourly closing prices · "+
+      new Date().toLocaleTimeString();
+  }catch(error){
+    chartArea.innerHTML =
+      '<p class="muted">Chart data is temporarily unavailable.</p>';
+    chartStatus.textContent =
+      "Please refresh later to try again.";
   }
+}
 
-  
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    navLinks.classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+updatePrices();
+updateChart();
+
+setInterval(updatePrices,60000);
+setInterval(updateChart,60000);
+</script>
+
+</body>
+</html>
