@@ -2,37 +2,35 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXORA CRYPTO</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:#050505;color:#eee;font-family:Inter,'Noto Sans Bengali',sans-serif}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292319;background:#080808;position:sticky;top:0;z-index:10}
-.logo{color:#d6b45c;font-size:23px;font-weight:800;letter-spacing:3px}
-nav a{color:#ccc;text-decoration:none;margin-left:13px;font-size:13px}
-.hero{min-height:450px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:radial-gradient(ellipse,#292013,#050505 70%)}
-.hero small{color:#d6b45c;letter-spacing:5px;margin-bottom:22px}
-.hero h1{font-size:clamp(36px,8vw,66px);color:#d6b45c;letter-spacing:4px}
-.hero p{color:#bbb;line-height:1.9;margin:20px 0}
-.btn{display:inline-block;padding:14px 25px;border:1px solid #d6b45c;color:#d6b45c;text-decoration:none;margin-top:12px}
-section{padding:65px 8%}
-h2{color:#d6b45c;margin-bottom:25px;font-size:27px}
-.intro{color:#aaa;line-height:2}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;background:#080808;border-bottom:1px solid #332817;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;color:#d6b45c;font-weight:800;letter-spacing:3px}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:#ccc;text-decoration:none;font-size:12px}
+.hero{text-align:center;padding:110px 20px;background:radial-gradient(ellipse,#302515,#050505 70%)}
+.hero h1{font-size:clamp(35px,8vw,65px);color:#d6b45c;letter-spacing:4px}
+.hero p{color:#bbb;line-height:2;margin:20px 0}
+.btn{display:inline-block;padding:13px 24px;border:1px solid #d6b45c;color:#d6b45c;text-decoration:none;margin-top:12px}
+section{padding:65px 7%}
+.tag{font-size:12px;letter-spacing:3px;color:#d6b45c;margin-bottom:12px}
+h2{color:#d6b45c;font-size:27px;margin-bottom:23px}
+.desc{color:#aaa;line-height:2}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:#111;border:1px solid #352c1c;padding:24px;border-radius:10px}
+.card{background:#111;border:1px solid #392f1e;padding:24px;border-radius:10px}
 .card h3{color:#d6b45c;margin-bottom:13px}
 .card p{color:#aaa;font-size:14px;line-height:1.9}
-.card a{color:#d6b45c;display:inline-block;margin-top:15px;text-decoration:none}
-.label{color:#d6b45c;font-size:12px;letter-spacing:3px;margin-bottom:12px}
-footer{text-align:center;padding:35px 15px;color:#777;border-top:1px solid #292319;line-height:2;font-size:13px}
-@media(max-width:600px){
-header{padding:17px 5%;flex-wrap:wrap;gap:14px}
-nav{width:100%;display:flex;justify-content:space-between}
-nav a{margin:0;font-size:12px}
-section{padding:48px 6%}
-}
+.card small{color:#b99b56;display:block;margin-bottom:12px}
+.gem{border-color:#725a2c;background:linear-gradient(145deg,#17130b,#101010)}
+.gem h3{font-size:19px}
+.notice{background:#17130b;border-left:3px solid #d6b45c;padding:18px;color:#bbb;line-height:1.9;margin-top:25px;font-size:13px}
+footer{text-align:center;padding:35px 15px;border-top:1px solid #332817;color:#888;line-height:2;font-size:13px}
+@media(max-width:500px){header{padding:16px 5%}nav{gap:12px}section{padding:48px 6%}}
 </style>
 </head>
 <body>
@@ -43,81 +41,134 @@ section{padding:48px 6%}
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#learn">Learn</a>
+<a href="#gems">Gem Hunter</a>
 <a href="#security">Security</a>
 </nav>
 </header>
 
-<main>
 <div class="hero" id="home">
-<small>THE WORLD OF DIGITAL FINANCE</small>
+<div class="tag">THE WORLD OF DIGITAL FINANCE</div>
 <h1>NEXORA CRYPTO</h1>
 <p>Explore Blockchain. Understand Crypto.<br>
 ক্রিপ্টো সম্পর্কে জানুন সহজ ভাষায়।</p>
-<a class="btn" href="#learn">EXPLORE KNOWLEDGE</a>
+<a class="btn" href="#gems">EXPLORE GEM HUNTER</a>
 </div>
 
 <section id="about">
-<div class="label">WHO WE ARE</div>
+<div class="tag">WHO WE ARE</div>
 <h2>About Nexora</h2>
-<p class="intro">
-Welcome to NEXORA CRYPTO — a digital knowledge platform dedicated to cryptocurrency, blockchain technology and digital finance education.
+<p class="desc">
+Welcome to NEXORA CRYPTO — a digital knowledge platform dedicated to cryptocurrency, blockchain and digital finance education.
 <br><br>
-NEXORA-এর লক্ষ্য হলো ক্রিপ্টোকারেন্সি, ব্লকচেইন এবং ডিজিটাল প্রযুক্তি সম্পর্কে সহজ বাংলা ও ইংরেজিতে শিক্ষামূলক তথ্য তুলে ধরা।
+আমাদের লক্ষ্য হলো সহজ বাংলা ও ইংরেজিতে ক্রিপ্টোকারেন্সি এবং ব্লকচেইন সম্পর্কে শিক্ষামূলক তথ্য তুলে ধরা।
 </p>
 </section>
 
 <section id="learn">
-<div class="label">START LEARNING</div>
+<div class="tag">START LEARNING</div>
 <h2>Crypto Education</h2>
 <div class="cards">
 <div class="card">
 <h3>₿ Bitcoin</h3>
-<p>Bitcoin হলো একটি decentralized digital currency। এটি কোনো একক ব্যাংক বা প্রতিষ্ঠানের নিয়ন্ত্রণে পরিচালিত হয় না।</p>
-<a href="https://bitcoin.org/en/" target="_blank">Learn More →</a>
+<p>Bitcoin হলো একটি decentralized digital currency.</p>
+<a class="btn" href="https://bitcoin.org/en/" target="_blank">Learn More</a>
 </div>
 <div class="card">
 <h3>Ethereum</h3>
-<p>Ethereum একটি blockchain platform। এখানে smart contracts এবং decentralized applications তৈরি করা যায়।</p>
-<a href="https://ethereum.org/en/learn/" target="_blank">Learn More →</a>
+<p>Ethereum হলো smart contract এবং decentralized application-এর একটি blockchain platform.</p>
+<a class="btn" href="https://ethereum.org/en/learn/" target="_blank">Learn More</a>
 </div>
 <div class="card">
 <h3>Blockchain</h3>
-<p>Blockchain হলো একটি distributed digital ledger, যেখানে তথ্য ধারাবাহিকভাবে সংরক্ষিত হয়।</p>
-<a href="https://www.ibm.com/think/topics/blockchain" target="_blank">Learn More →</a>
+<p>Blockchain হলো একটি distributed digital ledger.</p>
+<a class="btn" href="https://www.ibm.com/think/topics/blockchain" target="_blank">Learn More</a>
 </div>
 <div class="card">
 <h3>Cryptocurrency</h3>
-<p>Cryptocurrency হলো cryptography ব্যবহার করে সুরক্ষিত ডিজিটাল সম্পদের একটি ধরন।</p>
-<a href="https://www.investor.gov/" target="_blank">Learn More →</a>
+<p>ডিজিটাল সম্পদ ও ক্রিপ্টো প্রযুক্তি সম্পর্কে জানুন।</p>
+<a class="btn" href="https://www.investor.gov/" target="_blank">Learn More</a>
 </div>
+</div>
+</section>
+
+<section id="gems">
+<div class="tag">DISCOVER & RESEARCH</div>
+<h2>💎 NEXORA GEM HUNTER</h2>
+<p class="desc">
+Explore emerging crypto technologies and discover projects worth researching.
+<br>
+নতুন ক্রিপ্টো প্রজেক্ট, প্রযুক্তি ও বাজারের সম্ভাবনা সম্পর্কে জানুন।
+</p>
+
+<div class="cards" style="margin-top:25px">
+<div class="card gem">
+<small>01 / AI TECHNOLOGY</small>
+<h3>AI Tokens</h3>
+<p>Artificial Intelligence এবং blockchain প্রযুক্তির সমন্বয়ে তৈরি প্রজেক্ট সম্পর্কে গবেষণা করুন।</p>
+</div>
+
+<div class="card gem">
+<small>02 / DECENTRALIZED FINANCE</small>
+<h3>DeFi Tokens</h3>
+<p>Decentralized Finance, lending এবং financial applications নিয়ে কাজ করা প্রজেক্ট সম্পর্কে জানুন।</p>
+</div>
+
+<div class="card gem">
+<small>03 / REAL WORLD ASSETS</small>
+<h3>RWA Tokens</h3>
+<p>বাস্তব সম্পদের ডিজিটাল প্রতিনিধিত্ব নিয়ে কাজ করা blockchain প্রজেক্ট সম্পর্কে জানুন।</p>
+</div>
+
+<div class="card gem">
+<small>04 / BLOCKCHAIN NETWORK</small>
+<h3>Layer 2 Tokens</h3>
+<p>Blockchain scalability এবং transaction efficiency বাড়ানোর প্রযুক্তি সম্পর্কে গবেষণা করুন।</p>
+</div>
+
+<div class="card gem">
+<small>05 / GAMING TECHNOLOGY</small>
+<h3>Gaming Tokens</h3>
+<p>Blockchain gaming এবং digital ownership নিয়ে তৈরি প্রজেক্ট সম্পর্কে জানুন।</p>
+</div>
+
+<div class="card gem">
+<small>06 / NEW TECHNOLOGY</small>
+<h3>Emerging Projects</h3>
+<p>নতুন blockchain technology, development activity এবং project adoption পর্যবেক্ষণ করুন।</p>
+</div>
+</div>
+
+<div class="notice">
+<strong style="color:#d6b45c">NEXORA RESEARCH NOTICE</strong>
+<br>
+এই বিভাগে কোনো টোকেনের দাম বাড়ার নিশ্চয়তা দেওয়া হয় না। কম দাম মানেই ভালো প্রজেক্ট নয়। Token-এর liquidity, supply, market cap, project utility এবং security যাচাই করা জরুরি। Pump-and-dump ও ভুয়া প্রচারণা থেকে সতর্ক থাকুন।
 </div>
 </section>
 
 <section id="security">
-<div class="label">STAY INFORMED</div>
+<div class="tag">STAY INFORMED</div>
 <h2>Crypto Security</h2>
 <div class="cards">
 <div class="card">
 <h3>Wallet Safety</h3>
-<p>নিজের wallet ও private key নিরাপদ রাখার গুরুত্ব জানুন।</p>
+<p>Wallet এবং private key নিরাপদ রাখার গুরুত্ব জানুন।</p>
 </div>
 <div class="card">
 <h3>Scam Awareness</h3>
-<p>ভুয়া ওয়েবসাইট, প্রতারণামূলক অফার এবং সন্দেহজনক লিংক চিনতে শিখুন।</p>
+<p>ভুয়া ওয়েবসাইট, প্রতারণামূলক অফার ও সন্দেহজনক লিংক চিনুন।</p>
 </div>
 <div class="card">
 <h3>Risk Awareness</h3>
-<p>ক্রিপ্টো বাজারে ঝুঁকি, দামের ওঠানামা এবং বিনিয়োগের অনিশ্চয়তা সম্পর্কে জানুন।</p>
+<p>Crypto বাজারের ওঠানামা ও আর্থিক ঝুঁকি সম্পর্কে জানুন।</p>
 </div>
 </div>
 </section>
-</main>
 
 <footer>
 <div class="logo">NEXORA CRYPTO</div>
 <p>Explore Knowledge. Discover Possibilities.</p>
-<p>© 2026 NEXORA CRYPTO. Educational Platform.</p>
-<p>Educational content only. Not financial advice.</p>
+<p>© 2026 NEXORA CRYPTO</p>
+<p>Educational Platform | Not Financial Advice</p>
 </footer>
 
 </body>
