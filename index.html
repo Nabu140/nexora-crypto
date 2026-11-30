@@ -1,71 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEXORA CRYPTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#050505;
- color:#eee;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #292319;
-}
-.logo{
- color:#d6b45c;
- font-size:25px;
- font-weight:bold;
- letter-spacing:3px;
-}
-nav a{
- color:#ccc;
- text-decoration:none;
- margin-left:18px;
- font-size:13px;
-}
-.hero{
- min-height:450px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- padding:40px 20px;
- background:radial-gradient(circle,#252016,#050505 65%);
-}
-.hero h1{
- font-size:clamp(38px,8vw,65px);
- color:#d6b45c;
- letter-spacing:5px;
-}
-.hero p{
- color:#aaa;
- margin:20px 0;
- line-height:1.8;
-}
-.btn{
- display:inline-block;
- padding:13px 25px;
- border:1px solid #d6b45c;
- color:#d6b45c;
- text-decoration:none;
- margin-top:12px;
-}
+html{scroll-behavior:smooth}
+body{background:#050505;color:#eee;font-family:Inter,'Noto Sans Bengali',sans-serif}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292319;background:#080808;position:sticky;top:0;z-index:10}
+.logo{color:#d6b45c;font-size:23px;font-weight:800;letter-spacing:3px}
+nav a{color:#ccc;text-decoration:none;margin-left:13px;font-size:13px}
+.hero{min-height:450px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:radial-gradient(ellipse,#292013,#050505 70%)}
+.hero small{color:#d6b45c;letter-spacing:5px;margin-bottom:22px}
+.hero h1{font-size:clamp(36px,8vw,66px);color:#d6b45c;letter-spacing:4px}
+.hero p{color:#bbb;line-height:1.9;margin:20px 0}
+.btn{display:inline-block;padding:14px 25px;border:1px solid #d6b45c;color:#d6b45c;text-decoration:none;margin-top:12px}
 section{padding:65px 8%}
-h2{
- color:#d6b45c;
- margin-bottom:22px;
- font-size:27px;
+h2{color:#d6b45c;margin-bottom:25px;font-size:27px}
+.intro{color:#aaa;line-height:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#111;border:1px solid #352c1c;padding:24px;border-radius:10px}
+.card h3{color:#d6b45c;margin-bottom:13px}
+.card p{color:#aaa;font-size:14px;line-height:1.9}
+.card a{color:#d6b45c;display:inline-block;margin-top:15px;text-decoration:none}
+.label{color:#d6b45c;font-size:12px;letter-spacing:3px;margin-bottom:12px}
+footer{text-align:center;padding:35px 15px;color:#777;border-top:1px solid #292319;line-height:2;font-size:13px}
+@media(max-width:600px){
+header{padding:17px 5%;flex-wrap:wrap;gap:14px}
+nav{width:100%;display:flex;justify-content:space-between}
+nav a{margin:0;font-size:12px}
+section{padding:48px 6%}
 }
-.about p{
- color:#aaa;
- line-height:1.9;
-}
-.cards{
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEXORA.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#learn">Learn</a>
+<a href="#security">Security</a>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+<small>THE WORLD OF DIGITAL FINANCE</small>
+<h1>NEXORA CRYPTO</h1>
+<p>Explore Blockchain. Understand Crypto.<br>
+ক্রিপ্টো সম্পর্কে জানুন সহজ ভাষায়।</p>
+<a class="btn" href="#learn">EXPLORE KNOWLEDGE</a>
+</div>
+
+<section id="about">
+<div class="label">WHO WE ARE</div>
+<h2>About Nexora</h2>
+<p class="intro">
+Welcome to NEXORA CRYPTO — a digital knowledge platform dedicated to cryptocurrency, blockchain technology and digital finance education.
+<br><br>
+NEXORA-এর লক্ষ্য হলো ক্রিপ্টোকারেন্সি, ব্লকচেইন এবং ডিজিটাল প্রযুক্তি সম্পর্কে সহজ বাংলা ও ইংরেজিতে শিক্ষামূলক তথ্য তুলে ধরা।
+</p>
+</section>
+
+<section id="learn">
+<div class="label">START LEARNING</div>
+<h2>Crypto Education</h2>
+<div class="cards">
+<div class="card">
+<h3>₿ Bitcoin</h3>
+<p>Bitcoin হলো একটি decentralized digital currency। এটি কোনো একক ব্যাংক বা প্রতিষ্ঠানের নিয়ন্ত্রণে পরিচালিত হয় না।</p>
+<a href="https://bitcoin.org/en/" target="_blank">Learn More →</a>
+</div>
+<div class="card">
+<h3>Ethereum</h3>
+<p>Ethereum একটি blockchain platform। এখানে smart contracts এবং decentralized applications তৈরি করা যায়।</p>
+<a href="https://ethereum.org/en/learn/" target="_blank">Learn More →</a>
+</div>
+<div class="card">
+<h3>Blockchain</h3>
+<p>Blockchain হলো একটি distributed digital ledger, যেখানে তথ্য ধারাবাহিকভাবে সংরক্ষিত হয়।</p>
+<a href="https://www.ibm.com/think/topics/blockchain" target="_blank">Learn More →</a>
+</div>
+<div class="card">
+<h3>Cryptocurrency</h3>
+<p>Cryptocurrency হলো cryptography ব্যবহার করে সুরক্ষিত ডিজিটাল সম্পদের একটি ধরন।</p>
+<a href="https://www.investor.gov/" target="_blank">Learn More →</a>
+</div>
+</div>
+</section>
+
+<section id="security">
+<div class="label">STAY INFORMED</div>
+<h2>Crypto Security</h2>
+<div class="cards">
+<div class="card">
+<h3>Wallet Safety</h3>
+<p>নিজের wallet ও private key নিরাপদ রাখার গুরুত্ব জানুন।</p>
+</div>
+<div class="card">
+<h3>Scam Awareness</h3>
+<p>ভুয়া ওয়েবসাইট, প্রতারণামূলক অফার এবং সন্দেহজনক লিংক চিনতে শিখুন।</p>
+</div>
+<div class="card">
+<h3>Risk Awareness</h3>
+<p>ক্রিপ্টো বাজারে ঝুঁকি, দামের ওঠানামা এবং বিনিয়োগের অনিশ্চয়তা সম্পর্কে জানুন।</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="logo">NEXORA CRYPTO</div>
+<p>Explore Knowledge. Discover Possibilities.</p>
+<p>© 2026 NEXORA CRYPTO. Educational Platform.</p>
+<p>Educational content only. Not financial advice.</p>
+</footer>
+
+</body>
+</html>
