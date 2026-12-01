@@ -4,327 +4,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080a0f">
-<meta name="description" content="NEXORA CRYPTO & AI — crypto market information, education and AI assistance.">
 <title>NEXORA CRYPTO & AI</title>
 <style>
-:root{--bg:#080a0f;--panel:#10141d;--panel2:#151b26;--gold:#d8b66b;--gold2:#f4d895;--text:#f4f4f4;--muted:#9ba3b2;--line:#ffffff14;--green:#31c48d;--red:#ff6b78;--shadow:0 18px 55px #0008}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -15%,#49381755,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,92%);margin:auto}.gold{color:var(--gold)}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}.section{padding:58px 0}.section-title{font-size:clamp(25px,4vw,38px);margin:0 0 9px}.section-sub{color:var(--muted);margin:0 0 25px}.btn{border:1px solid #d8b66b66;background:linear-gradient(135deg,#f2d895,#b98c3c);color:#17120a;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:0 8px 24px #d8b66b20}.btn.secondary{background:#ffffff08;color:var(--text);box-shadow:none;border-color:var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
-header{position:sticky;top:0;z-index:20;background:#080a0fdd;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:950;letter-spacing:1.5px;color:var(--gold);font-size:18px;text-decoration:none}.navlinks{display:flex;gap:19px;align-items:center}.navlinks a{color:#d4d7de;text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--gold)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px}
-.hero{padding:78px 0 55px;text-align:center;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:#d8b66b12;filter:blur(65px);top:0;left:calc(50% - 195px);pointer-events:none}.eyebrow{display:inline-block;padding:7px 12px;border:1px solid #d8b66b55;border-radius:99px;color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero h1{position:relative;font-size:clamp(36px,7vw,76px);line-height:1.05;letter-spacing:-2px;margin:20px 0 12px}.hero h1 span{color:var(--gold);text-shadow:0 0 35px #d8b66b55}.hero p{max-width:650px;margin:0 auto 25px;color:var(--muted);line-height:1.7}.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.coin-orb{width:126px;height:126px;margin:34px auto 0;border-radius:50%;display:grid;place-items:center;font-size:62px;color:#241a08;background:radial-gradient(circle at 32% 25%,#fff1b8,#e3bd66 35%,#93651e 72%,#f7dc99);box-shadow:0 0 30px #d8b66b55, inset -9px -12px 18px #583b12;animation:float 4s ease-in-out infinite;transform-style:preserve-3d}@keyframes float{0%,100%{transform:translateY(0) rotateY(-12deg)}50%{transform:translateY(-12px) rotateY(12deg)}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.stat,.card{background:linear-gradient(145deg,#151a24,#0e121a);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.stat strong{display:block;font-size:20px;margin-top:7px}.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.card h3{margin:0 0 12px}.assistant{min-height:420px;display:flex;flex-direction:column}.chatlog{height:260px;overflow:auto;padding:10px 2px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:11px 13px;border-radius:13px;background:#ffffff0b;border:1px solid var(--line);line-height:1.5;font-size:14px;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:#d8b66b1b;border-color:#d8b66b55}.chat-controls{display:flex;gap:8px;margin-top:auto}.chat-controls input,.searchbox{min-width:0;flex:1;background:#080b11;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;outline:none}.chat-controls input:focus,.searchbox:focus{border-color:var(--gold)}.quick{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.chip{background:#ffffff08;border:1px solid var(--line);color:#d9dce3;padding:7px 10px;border-radius:99px;font-size:11px}.statusline{font-size:11px;color:var(--muted);margin-top:9px}
-.market-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.market-tools{display:flex;gap:9px;flex-wrap:wrap}.market-tools input{width:min(270px,100%)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px;background:#0e121a}.market-table{width:100%;border-collapse:collapse;min-width:650px}.market-table th,.market-table td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:13px}.market-table th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;background:#ffffff05}.market-table tr:last-child td{border-bottom:0}.coin-name{display:flex;align-items:center;gap:10px;font-weight:700}.coin-name img{width:25px;height:25px;border-radius:50%}.positive{color:var(--green)}.negative{color:var(--red)}.loading{text-align:center;padding:25px;color:var(--muted)}.pill{padding:5px 8px;border-radius:8px;background:#ffffff0b;font-size:11px}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:linear-gradient(145deg,#151a24,#0d1118);border:1px solid var(--line);padding:20px;border-radius:16px}.feature .ico{font-size:25px}.feature h3{font-size:16px;margin:12px 0 7px}.feature p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
-.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{width:100%;padding:11px;background:#080b11;border:1px solid var(--line);border-radius:10px;color:white;margin:6px 0 12px}.result{color:var(--gold);font-weight:800;min-height:22px}.academy-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lesson{border:1px solid var(--line);border-radius:14px;padding:16px;background:#ffffff05}.lesson strong{display:block;margin-bottom:6px}.lesson p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
-footer{border-top:1px solid var(--line);padding:35px 0 25px;background:#07090d}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:15px;flex-wrap:wrap}.footer-links a{color:var(--muted);font-size:12px;text-decoration:none}.notice{border:1px solid #d8b66b55;background:#d8b66b0c;border-radius:13px;padding:13px;color:#d8c79f;font-size:12px;line-height:1.6}
-#securityGate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 20%,#4c3b1a55,transparent 40%),#07090e;display:flex;align-items:center;justify-content:center;padding:20px}.security-box{width:min(480px,100%);background:linear-gradient(145deg,#171c26,#0b0e14);border:1px solid #d8b66b66;border-radius:22px;padding:27px;box-shadow:0 25px 80px #000c;text-align:center}.shield{font-size:44px;color:var(--gold)}.security-box h2{letter-spacing:2px;color:var(--gold);margin:10px 0}.checks{margin:20px 0;text-align:left}.check{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.check b{color:var(--gold);font-weight:600}.security-note{font-size:11px;color:var(--muted);line-height:1.6;margin:15px 0}.hidden{display:none!important}
-@media(max-width:800px){.navlinks{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 4%;background:#0b0e14;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.grid2{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}.academy-list{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.hero{padding:58px 0 35px}.hero h1{letter-spacing:-1px}.feature-grid,.tools-grid,.academy-list{grid-template-columns:1fr}.stat{padding:14px}.stat strong{font-size:17px}.section{padding:43px 0}.chat-controls{flex-wrap:wrap}.chat-controls input{flex-basis:100%}.coin-orb{width:105px;height:105px;font-size:52px}}
+:root{--bg:#080a0f;--panel:#111722;--panel2:#151e2b;--gold:#d8b66b;--blue:#00c8ff;--text:#eef3fb;--muted:#8d9aab;--green:#29d391;--red:#ff647c;--line:rgba(216,182,107,.18);--shadow:0 18px 55px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% -10%,rgba(0,200,255,.09),transparent 30%),radial-gradient(circle at 0% 20%,rgba(216,182,107,.08),transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.muted{color:var(--muted)}.gold{color:var(--gold)}.blue{color:var(--blue)}
+#security{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle,#182333,#080a0f 65%);display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s,visibility .6s}#security.done{opacity:0;visibility:hidden}.security-card{width:min(420px,100%);padding:34px 25px;border:1px solid var(--line);border-radius:26px;background:rgba(17,23,34,.82);box-shadow:var(--shadow)}.shield{font-size:60px;color:var(--gold);filter:drop-shadow(0 0 20px rgba(216,182,107,.45));animation:pulse 1.5s infinite}.scan{height:5px;background:#263344;border-radius:9px;overflow:hidden;margin:24px 0}.scan span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));animation:scan 5s linear forwards}@keyframes scan{to{width:100%}}@keyframes pulse{50%{transform:scale(1.08);filter:drop-shadow(0 0 28px rgba(0,200,255,.55))}}.security-small{font-size:12px;color:var(--muted);line-height:1.5}
+.app{display:flex;min-height:100vh}.sidebar{width:250px;position:fixed;inset:0 auto 0 0;background:rgba(10,14,21,.96);border-right:1px solid var(--line);padding:22px 15px;z-index:20;overflow:auto}.brand{display:flex;align-items:center;gap:11px;padding:5px 9px 25px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#f1d58d,#92713a);display:grid;place-items:center;color:#10131a;font-weight:900;font-size:22px;box-shadow:0 0 24px #d8b66b44}.brand b{display:block;letter-spacing:1.5px}.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}.nav-label{font-size:10px;color:#718096;letter-spacing:2px;padding:15px 12px 7px}.nav button{width:100%;border:0;background:transparent;color:#aab6c6;padding:12px;border-radius:12px;text-align:left;display:flex;gap:12px;align-items:center;margin:3px 0}.nav button:hover,.nav button.active{background:linear-gradient(90deg,rgba(216,182,107,.17),rgba(0,200,255,.06));color:var(--gold)}.nav-icon{width:20px;text-align:center}.sidebar-foot{margin:25px 8px 8px;padding:13px;border:1px solid var(--line);border-radius:14px;font-size:11px;color:var(--muted);line-height:1.5}
+main{margin-left:250px;width:calc(100% - 250px);padding:25px clamp(16px,3vw,42px) 60px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.mobile-menu{display:none}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:2px;font-weight:700}.top-actions{display:flex;align-items:center;gap:10px}.status-pill,.pill{border:1px solid var(--line);background:#111722;border-radius:99px;padding:8px 12px;color:var(--muted);font-size:11px}.status-dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 9px var(--green)}.btn{border:1px solid var(--line);background:linear-gradient(135deg,#1b2635,#101722);color:var(--text);border-radius:11px;padding:10px 14px;font-size:12px;font-weight:700}.btn.primary{background:linear-gradient(135deg,#e5c77e,#a77e37);color:#111;border:0}.btn:hover{transform:translateY(-1px);filter:brightness(1.12)}.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:25px;padding:clamp(24px,4vw,48px);background:linear-gradient(115deg,rgba(216,182,107,.12),rgba(0,200,255,.06) 55%,rgba(17,23,34,.85));box-shadow:var(--shadow);min-height:245px}.hero:after{content:"₿";position:absolute;right:7%;top:4%;font-size:clamp(130px,22vw,250px);font-weight:900;color:rgba(216,182,107,.09);transform:rotate(12deg);text-shadow:0 0 35px #d8b66b22;animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px) rotate(17deg)}}.hero-content{position:relative;z-index:1;max-width:660px}.hero h1{font-size:clamp(30px,5vw,58px);line-height:1.03;margin:12px 0;letter-spacing:-1.8px}.hero h1 span{background:linear-gradient(90deg,#fff0bf,var(--gold),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#aab6c6;max-width:540px;line-height:1.7;font-size:14px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.section{margin-top:34px;scroll-margin-top:18px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section-head h2{font-size:20px;margin:5px 0}.section-head p{margin:0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.card{background:linear-gradient(145deg,rgba(21,30,43,.96),rgba(14,19,29,.96));border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 8px 25px #0002}.stat label{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:22px;margin:8px 0 3px}.stat small{color:var(--muted);font-size:10px}.two-col{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.market-toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.field{background:#0b111a;color:var(--text);border:1px solid #273446;border-radius:10px;padding:11px 12px;outline:none;min-width:0}.field:focus{border-color:var(--blue)}.search{flex:1;min-width:150px}.coin-list{display:grid;gap:8px}.coin-row{display:grid;grid-template-columns:32px minmax(90px,1fr) minmax(80px,auto) minmax(75px,auto);gap:10px;align-items:center;padding:11px;border:1px solid #202b3b;border-radius:13px;background:#0e1520}.coin-row img{width:28px;height:28px;border-radius:50%}.coin-name b{display:block;font-size:12px}.coin-name small{color:var(--muted);font-size:10px}.coin-price{text-align:right;font-size:12px;font-weight:700}.change{text-align:right;font-size:11px;font-weight:700}.positive{color:var(--green)}.negative{color:var(--red)}.chart-wrap{height:250px;position:relative}.chart-wrap canvas{width:100%;height:100%}.chart-note{font-size:11px;color:var(--muted);line-height:1.5}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#0d1420;color:var(--muted);padding:7px 10px;border-radius:99px;font-size:10px}.chip.active{color:var(--gold);border-color:var(--gold)}.heatmap{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.heat{padding:15px 6px;text-align:center;border-radius:10px;font-size:11px;background:#183b35;border:1px solid #ffffff0a}.heat.down{background:#48232e}.heat small{display:block;margin-top:5px;opacity:.8}.assistant{display:grid;grid-template-columns:1fr 1fr;gap:15px}.chatbox{height:290px;overflow:auto;background:#090f18;border:1px solid #263446;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.55;background:#1a2635;color:#dce5f1}.bubble.user{align-self:flex-end;background:#42371f;color:#fff0c7}.chat-controls{display:flex;gap:7px;margin-top:9px}.chat-controls input{flex:1}.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tool-card{min-height:125px}.tool-card .big-icon{font-size:23px}.tool-card h3{font-size:13px;margin:9px 0 5px}.tool-card p{font-size:11px;color:var(--muted);line-height:1.5;margin:0}.lesson{padding:14px;border:1px solid #263446;border-radius:13px;margin:8px 0;background:#0d1420}.lesson summary{cursor:pointer;font-size:13px;font-weight:700}.lesson p{font-size:12px;color:var(--muted);line-height:1.6}.footer{margin-top:50px;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.7}.footer b{color:var(--gold)}.notice{padding:12px 14px;background:#191a1d;border:1px solid #5b4b2a;border-radius:12px;color:#d5c49d;font-size:11px;line-height:1.6}.modal{position:fixed;inset:0;background:#000b;z-index:100;display:grid;place-items:center;padding:18px}.modal-box{width:min(500px,100%);max-height:85vh;overflow:auto;background:#111a26;border:1px solid var(--line);border-radius:20px;padding:20px}.modal-box h3{margin-top:0}.close{float:right;background:none;border:0;color:var(--muted);font-size:22px}.small{font-size:11px}.coin-detail{display:flex;gap:12px;align-items:center}.coin-detail img{width:44px;height:44px}.toast{position:fixed;bottom:20px;right:20px;background:#1b2a37;border:1px solid var(--line);padding:12px 16px;border-radius:12px;z-index:200;font-size:12px;box-shadow:var(--shadow)}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-105%);transition:.25s;width:270px}.sidebar.open{transform:translateX(0)}main{margin:0;width:100%;padding:16px 13px 45px}.mobile-menu{display:inline-flex}.topbar{margin-bottom:17px}.status-pill{display:none}.hero{min-height:225px}.hero:after{right:-5%;top:25%;font-size:145px;opacity:.7}.two-col,.assistant{grid-template-columns:1fr}.grid{gap:8px}.stat{padding:13px}.stat strong{font-size:18px}.coin-row{grid-template-columns:28px minmax(70px,1fr) minmax(75px,auto) 55px;gap:7px;padding:9px}.coin-price{font-size:11px}.change{font-size:10px}.heatmap{grid-template-columns:repeat(3,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}.section{margin-top:27px}.section-head h2{font-size:18px}}
 </style>
 </head>
 <body>
-<div id="securityGate">
-  <div class="security-box">
-    <div class="shield">◈</div>
-    <h2>NEXORA SECURITY</h2>
-    <p class="muted">Website entry verification</p>
-    <div class="checks">
-      <div class="check"><span>Secure HTTPS connection</span><b id="httpsCheck">Checking…</b></div>
-      <div class="check"><span>Browser compatibility</span><b id="browserCheck">Checking…</b></div>
-      <div class="check"><span>Basic page integrity</span><b id="pageCheck">Checking…</b></div>
+<div id="security">
+ <div class="security-card">
+  <div class="shield">⬡</div>
+  <div class="eyebrow">NEXORA SECURITY</div>
+  <h2 style="letter-spacing:2px;margin:12px 0 5px">SECURE ACCESS CHECK</h2>
+  <p class="muted small">Preparing your NEXORA experience...</p>
+  <div class="scan"><span></span></div>
+  <div id="securityStatus" class="gold small">Initializing interface...</div>
+  <p class="security-small" style="margin-top:20px">Visual intro only. This does not scan your device or guarantee security.</p>
+ </div>
+</div>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">N</div><div><b>NEXORA</b><small>CRYPTO & AI</small></div></div>
+ <div class="nav-label">MAIN MENU</div>
+ <nav class="nav">
+  <button class="active" data-go="home"><span class="nav-icon">⌂</span>Overview</button>
+  <button data-go="ai"><span class="nav-icon">✧</span>NEXORA AI</button>
+  <button data-go="market"><span class="nav-icon">◈</span>Live Market</button>
+  <button data-go="charts"><span class="nav-icon">▥</span>Coin Charts</button>
+  <button data-go="coins"><span class="nav-icon">◉</span>Top 50 Coins</button>
+  <div class="nav-label">DISCOVER</div>
+  <button data-go="heatmap"><span class="nav-icon">▦</span>Market Heatmap</button>
+  <button data-go="news"><span class="nav-icon">▤</span>News & Insights</button>
+  <button data-go="academy"><span class="nav-icon">⌑</span>Crypto Academy</button>
+  <button data-go="quiz"><span class="nav-icon">✎</span>Crypto Quiz</button>
+  <div class="nav-label">MY WORKSPACE</div>
+  <button data-go="watchlist"><span class="nav-icon">☆</span>My Watchlist</button>
+  <button data-go="tools"><span class="nav-icon">⌘</span>Crypto Tools</button>
+  <button data-go="about"><span class="nav-icon">ⓘ</span>About NEXORA</button>
+ </nav>
+ <div class="sidebar-foot"><b class="gold">NEXORA NOTE</b><br>Learn first. Understand risk. Never rely on a website as a guarantee of profit.</div>
+</aside>
+<main>
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px"><button class="btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">FUTURE OF CRYPTO KNOWLEDGE</div><div class="small muted">Explore • Learn • Understand</div></div></div>
+  <div class="top-actions"><span class="status-pill"><i class="status-dot"></i>Market data connection</span><button class="btn" id="refreshBtn">↻ Refresh</button></div>
+ </header>
+ <section id="home">
+  <div class="hero">
+   <div class="hero-content">
+    <div class="eyebrow">WELCOME TO THE NEXT DIGITAL FRONTIER</div>
+    <h1>Explore the future with <span>NEXORA.</span></h1>
+    <p>A modern crypto learning and market information hub. Discover digital assets, explore charts, learn blockchain and ask NEXORA AI.</p>
+    <div class="hero-buttons"><button class="btn primary" data-jump="market">Explore Market ↗</button><button class="btn" data-jump="ai">Ask NEXORA AI ✧</button></div>
+   </div>
+  </div>
+  <div class="section">
+   <div class="section-head"><div><div class="eyebrow">MARKET SNAPSHOT</div><h2>Global Overview</h2></div><span class="pill" id="updatedAt">Waiting for data</span></div>
+   <div class="grid">
+    <div class="stat"><label>Total Market Cap (Top 50 sum)</label><strong id="totalCap">—</strong><small>Approximate combined value</small></div>
+    <div class="stat"><label>24H Market Movement</label><strong id="marketMove">—</strong><small>Top 50 average change</small></div>
+    <div class="stat"><label>Bitcoin Price</label><strong id="btcPrice">—</strong><small>Live public market data</small></div>
+    <div class="stat"><label>Assets Listed</label><strong>50</strong><small>First 10 shown by default</small></div>
+   </div>
+  </div>
+ </section>
+ <section class="section" id="market">
+  <div class="section-head"><div><div class="eyebrow">REAL-TIME DATA</div><h2>Live Crypto Market</h2><p>Market data supplied by CoinGecko public API.</p></div></div>
+  <div class="card">
+   <div class="market-toolbar"><input class="field search" id="coinSearch" placeholder="Search coin name or symbol..."><button class="btn" id="showMore">Show all 50</button><button class="btn" id="marketRefresh">↻</button></div>
+   <div id="coinList" class="coin-list"><div class="muted small">Loading market data...</div></div>
+   <p class="chart-note" id="marketMessage">If data does not load, the public API may be busy or temporarily unavailable. Try Refresh later.</p>
+  </div>
+ </section>
+ <section class="section" id="charts">
+  <div class="section-head"><div><div class="eyebrow">PRICE MOVEMENT</div><h2>Coin Chart</h2><p>Select an asset and timeframe to explore its recent price history.</p></div></div>
+  <div class="card">
+   <div class="market-toolbar"><select class="field" id="chartCoin"><option value="bitcoin">Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="binancecoin">BNB</option><option value="ripple">XRP</option><option value="solana">Solana (SOL)</option><option value="tron">TRON (TRX)</option></select><div class="chips"><button class="chip active" data-days="1">24H</button><button class="chip" data-days="7">7D</button><button class="chip" data-days="30">30D</button></div><button class="btn" id="loadChart">Load Chart</button></div>
+   <div class="chart-wrap"><canvas id="priceChart"></canvas></div><div id="chartStatus" class="chart-note">Choose a coin and load its chart.</div>
+  </div>
+ </section>
+ <section class="section" id="coins">
+  <div class="section-head"><div><div class="eyebrow">DISCOVER DIGITAL ASSETS</div><h2>Top 50 Coins</h2><p>Tap a coin to view its available details.</p></div></div>
+  <div class="notice">Prices and rankings can change quickly. Coin information is educational and is not a recommendation to buy or sell.</div>
+ </section>
+ <section class="section" id="heatmap">
+  <div class="section-head"><div><div class="eyebrow">MARKET PULSE</div><h2>Crypto Heatmap</h2><p>Green indicates positive 24-hour movement; red indicates negative movement.</p></div></div>
+  <div class="card"><div class="heatmap" id="heatmapGrid"><span class="muted small">Waiting for market data...</span></div></div>
+ </section>
+ <section class="section" id="ai">
+  <div class="section-head"><div><div class="eyebrow">YOUR CRYPTO LEARNING COMPANION</div><h2>NEXORA AI Assistant</h2><p>Ask about NEXORA, crypto basics, coins and blockchain.</p></div><span class="pill">বাংলা + English</span></div>
+  <div class="assistant">
+   <div class="card">
+    <div class="chatbox" id="chatbox"><div class="bubble">Hello! আমি NEXORA AI। Bitcoin, blockchain, crypto basics অথবা NEXORA সম্পর্কে আমাকে প্রশ্ন করতে পারো।</div></div>
+    <div class="chat-controls"><input class="field" id="chatInput" placeholder="Type your question..."><button class="btn primary" id="sendChat">Send</button></div>
+    <div class="chat-controls"><button class="btn" id="voiceIn">🎙 Voice input</button><button class="btn" id="voiceOut">🔊 Read last answer</button></div>
+    <p class="chart-note">This built-in demo assistant uses a small local knowledge base. It is not a full generative AI and cannot know private information.</p>
+   </div>
+   <div class="card"><div class="eyebrow">AI LAB</div><h3>What can I help with?</h3>
+    <div class="tool-grid" style="grid-template-columns:1fr 1fr">
+     <button class="tool-card card" data-question="Bitcoin কী?"><div class="big-icon">₿</div><h3>Bitcoin Basics</h3><p>Learn about Bitcoin.</p></button>
+     <button class="tool-card card" data-question="Blockchain কী?"><div class="big-icon">⛓</div><h3>Blockchain</h3><p>Understand the technology.</p></button>
+     <button class="tool-card card" data-question="NEXORA কে তৈরি করেছে?"><div class="big-icon">✧</div><h3>About NEXORA</h3><p>Meet the creator.</p></button>
+     <button class="tool-card card" data-question="What is market cap?"><div class="big-icon">▥</div><h3>Market Cap</h3><p>Understand market value.</p></button>
     </div>
-    <p class="security-note">This is a basic browser and connection check. It cannot detect every malicious link, malware, or website vulnerability and is not a guarantee of safety.</p>
-    <button class="btn" id="enterBtn" disabled>Checking…</button>
+   </div>
   </div>
-</div>
-
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home">NEXORA <span style="color:#fff">CRYPTO & AI</span></a>
-    <nav class="navlinks" id="navlinks">
-      <a href="#assistant">AI Assistant</a><a href="#market">Market</a><a href="#terminal">Terminal</a><a href="#academy">Academy</a><a href="#tools">Tools</a><a href="#founder">Founder</a>
-    </nav>
-    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+ </section>
+ <section class="section" id="news">
+  <div class="section-head"><div><div class="eyebrow">STAY INFORMED</div><h2>News & Insights</h2><p>Helpful topics to follow; headlines are not a live news feed in this version.</p></div></div>
+  <div class="grid">
+   <div class="card"><div class="eyebrow">REGULATION</div><h3>Crypto rules around the world</h3><p class="muted small">Learn why laws and regulations differ by country. Always check official local guidance.</p></div>
+   <div class="card"><div class="eyebrow">TECHNOLOGY</div><h3>Blockchain development</h3><p class="muted small">Explore scaling, smart contracts, wallets and network upgrades.</p></div>
+   <div class="card"><div class="eyebrow">SECURITY</div><h3>Protecting digital accounts</h3><p class="muted small">Learn about strong passwords, two-factor authentication and scam awareness.</p></div>
+   <div class="card"><div class="eyebrow">MARKET</div><h3>Understanding volatility</h3><p class="muted small">Prices can move sharply. Historical performance does not predict future results.</p></div>
   </div>
-</header>
-
-<main id="mainContent">
-<section class="hero" id="home">
-  <div class="wrap">
-    <span class="eyebrow">Next Generation Crypto Platform</span>
-    <h1>NEXORA <span>CRYPTO & AI</span></h1>
-    <p>Explore the crypto market, understand blockchain technology and discover digital intelligence — all in one place.</p>
-    <div class="hero-actions"><a class="btn" href="#market" style="text-decoration:none">Explore Market</a><a class="btn secondary" href="#assistant" style="text-decoration:none">Meet NEXORA AI</a></div>
-    <div class="coin-orb" aria-label="Bitcoin symbol">₿</div>
-    <div class="stats">
-      <div class="stat"><span class="small">Platform</span><strong>Crypto + AI</strong></div>
-      <div class="stat"><span class="small">Market Coins</span><strong>Top 50</strong></div>
-      <div class="stat"><span class="small">Learning</span><strong>Academy</strong></div>
-      <div class="stat"><span class="small">Theme</span><strong class="gold">Black & Gold</strong></div>
-    </div>
+ </section>
+ <section class="section" id="academy">
+  <div class="section-head"><div><div class="eyebrow">LEARN STEP BY STEP</div><h2>Crypto Academy</h2><p>Short beginner-friendly lessons.</p></div></div>
+  <div class="two-col">
+   <div class="card">
+    <details class="lesson" open><summary>01 · What is Cryptocurrency?</summary><p>Cryptocurrency is a type of digital asset. Some networks use cryptography and distributed ledgers to record transfers. Different projects have different designs and risks.</p></details>
+    <details class="lesson"><summary>02 · What is Bitcoin?</summary><p>Bitcoin is a decentralized digital currency network introduced in 2009. Its supply schedule is designed around a maximum of 21 million bitcoin.</p></details>
+    <details class="lesson"><summary>03 · What is Blockchain?</summary><p>A blockchain is a shared digital ledger where records are grouped into blocks and linked together. Many computers help maintain the network.</p></details>
+    <details class="lesson"><summary>04 · Coins vs Tokens</summary><p>A coin typically belongs to its own blockchain. A token is commonly created using another blockchain's infrastructure. Terminology can vary between projects.</p></details>
+   </div>
+   <div class="card">
+    <details class="lesson"><summary>05 · What is Market Cap?</summary><p>Market capitalization is commonly calculated as current price multiplied by circulating supply. It is not the same as money invested.</p></details>
+    <details class="lesson"><summary>06 · What is Stablecoin?</summary><p>A stablecoin is designed to track a reference value, often a currency. Its stability depends on its backing, design, issuer and market conditions.</p></details>
+    <details class="lesson"><summary>07 · Crypto Security</summary><p>Never share passwords, recovery phrases or one-time codes. Be careful with unknown links and promises of guaranteed returns.</p></details>
+    <details class="lesson"><summary>08 · What is Mining?</summary><p>Mining is a process used by some proof-of-work blockchains to order transactions and secure the network through computational work.</p></details>
+   </div>
   </div>
-</section>
-
-<section class="section" id="assistant">
-<div class="wrap">
-  <h2 class="section-title">NEXORA <span class="gold">AI Assistant</span></h2>
-  <p class="section-sub">Your digital helper for crypto learning and general questions.</p>
-  <div class="grid2">
-    <div class="card assistant">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>✦ NEXORA AI</h3><span class="pill">Assistant Preview</span></div>
-      <div class="chatlog" id="chatlog"><div class="bubble">Hello! I’m NEXORA Assistant. Ask me about NEXORA, Bitcoin, blockchain or basic crypto terms. For open-ended live AI answers, a secure AI backend still needs to be connected.</div></div>
-      <div class="quick">
-        <button class="chip" data-prompt="What is Bitcoin?">What is Bitcoin?</button>
-        <button class="chip" data-prompt="What is blockchain?">What is blockchain?</button>
-        <button class="chip" data-prompt="Who created NEXORA?">Who created NEXORA?</button>
-      </div>
-      <div class="chat-controls">
-        <input id="chatInput" type="text" placeholder="Ask a question…" maxlength="500">
-        <button class="btn" id="sendBtn">Send</button>
-        <button class="btn secondary" id="voiceBtn" title="Voice input">🎙</button>
-      </div>
-      <div class="statusline" id="aiStatus">Local knowledge assistant — secure AI API not connected.</div>
-    </div>
-    <div class="card">
-      <h3 class="gold">What NEXORA AI can help with</h3>
-      <div class="feature" style="margin:12px 0"><div class="ico">₿</div><h3>Crypto Learning</h3><p>Understand Bitcoin, blockchain, tokens, wallets and crypto terminology.</p></div>
-      <div class="feature" style="margin:12px 0"><div class="ico">🌐</div><h3>Language & Writing</h3><p>Basic translation, definitions and writing assistance.</p></div>
-      <div class="feature" style="margin:12px 0"><div class="ico">🔊</div><h3>Voice Support</h3><p>Speech input and read-aloud support where your browser allows it.</p></div>
-      <p class="small">Note: this first version uses a small built-in knowledge base, not a full generative AI model.</p>
-    </div>
+ </section>
+ <section class="section" id="quiz">
+  <div class="section-head"><div><div class="eyebrow">TEST YOUR KNOWLEDGE</div><h2>Crypto Quiz</h2><p>Try a quick learning question.</p></div></div>
+  <div class="card"><div id="quizQuestion" style="font-weight:700;margin-bottom:14px">What does BTC stand for?</div><div id="quizOptions" class="chips"></div><p id="quizFeedback" class="small muted"></p><button class="btn" id="nextQuiz" style="margin-top:12px">Next question →</button></div>
+ </section>
+ <section class="section" id="watchlist">
+  <div class="section-head"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h2>My Watchlist ☆</h2><p>Saved in this browser on this device.</p></div></div>
+  <div class="card"><div id="watchlistContent" class="muted small">No coins saved yet. Open a coin and choose Add to Watchlist.</div></div>
+ </section>
+ <section class="section" id="tools">
+  <div class="section-head"><div><div class="eyebrow">USEFUL UTILITIES</div><h2>Crypto Tools</h2></div></div>
+  <div class="tool-grid">
+   <div class="card tool-card"><div class="big-icon">⇄</div><h3>Crypto Value Calculator</h3><p>Estimate value using the latest loaded price.</p><select class="field" id="calcCoin" style="width:100%;margin-top:10px"><option value="bitcoin">Bitcoin</option><option value="ethereum">Ethereum</option><option value="ripple">XRP</option><option value="tron">TRON</option></select><input class="field" id="calcAmount" type="number" min="0" step="any" placeholder="Amount of coins" style="width:100%;margin-top:7px"><div id="calcResult" class="gold small" style="margin-top:9px">Estimated value: —</div><button class="btn" id="calculate" style="margin-top:8px">Calculate</button></div>
+   <div class="card tool-card"><div class="big-icon">％</div><h3>Percentage Calculator</h3><p>Calculate a percentage of a number.</p><input class="field" id="percentA" type="number" placeholder="Number" style="width:100%;margin-top:10px"><input class="field" id="percentB" type="number" placeholder="Percentage %" style="width:100%;margin-top:7px"><div id="percentResult" class="gold small" style="margin-top:9px">Result: —</div><button class="btn" id="percentCalc" style="margin-top:8px">Calculate</button></div>
+   <div class="card tool-card"><div class="big-icon">⌕</div><h3>Crypto Dictionary</h3><p>Quick meanings of common crypto terms.</p><select class="field" id="dictionary" style="width:100%;margin-top:10px"><option value="blockchain">Blockchain</option><option value="wallet">Wallet</option><option value="mining">Mining</option><option value="stablecoin">Stablecoin</option><option value="marketcap">Market Cap</option><option value="token">Token</option></select><p id="dictionaryResult">Select a term to see its meaning.</p></div>
+   <div class="card tool-card"><div class="big-icon">⚖</div><h3>Coin Comparison</h3><p>Compare two selected coin prices.</p><select class="field" id="compareA" style="width:100%;margin-top:10px"><option value="bitcoin">Bitcoin</option><option value="ethereum">Ethereum</option><option value="ripple">XRP</option></select><select class="field" id="compareB" style="width:100%;margin-top:7px"><option value="ethereum">Ethereum</option><option value="bitcoin">Bitcoin</option><option value="solana">Solana</option></select><div id="compareResult" class="gold small" style="margin-top:9px">Load market data to compare.</div></div>
+   <div class="card tool-card"><div class="big-icon">◎</div><h3>Fear & Greed Index</h3><p>External sentiment indicator is not connected in this starter version. Use it as a learning topic, not a signal.</p></div>
+   <div class="card tool-card"><div class="big-icon">🔔</div><h3>Price Alerts</h3><p>Browser notifications and background alerts require extra permissions and a backend. This version does not promise live alerts.</p></div>
   </div>
-</div>
-</section>
-
-<section class="section" id="market">
-<div class="wrap">
-  <div class="market-head">
-    <div><h2 class="section-title">Live <span class="gold">Crypto Market</span></h2><p class="section-sub">Top 50 coins with current prices from CoinGecko when its public API is available.</p></div>
-    <div class="market-tools"><input class="searchbox" id="coinSearch" placeholder="Search coin name or symbol…"><button class="btn secondary" id="refreshMarket">↻ Refresh</button></div>
+ </section>
+ <section class="section" id="about">
+  <div class="section-head"><div><div class="eyebrow">THE STORY</div><h2>About NEXORA</h2></div></div>
+  <div class="card two-col">
+   <div><div class="brand-mark" style="margin-bottom:15px">N</div><h2 style="margin:0;color:var(--gold)">NEXORA CRYPTO & AI</h2><p class="muted" style="line-height:1.8;font-size:13px">An independent learning and market information project created to make crypto concepts easier to explore. Built with curiosity, technology and a vision for the future.</p></div>
+   <div><div class="eyebrow">FOUNDER</div><h2>MD NABIL</h2><p class="muted small">Creator of NEXORA CRYPTO & AI<br>Lakshmipur, Bangladesh</p><div class="notice">NEXORA is an independent informational project. It is not a bank, exchange, investment adviser or financial service.</div></div>
   </div>
-  <div class="card" style="padding:0;overflow:hidden">
-    <div class="table-wrap" style="border:0">
-      <table class="market-table"><thead><tr><th>#</th><th>Coin</th><th>Price (USD)</th><th>24h</th><th>Market Cap</th></tr></thead><tbody id="marketBody"><tr><td colspan="5" class="loading">Loading market data…</td></tr></tbody></table>
-    </div>
-  </div>
-  <p class="small" id="marketStatus" style="margin-top:12px">Market data is provided by CoinGecko. Prices can be delayed and API limits may apply.</p>
-</div>
-</section>
-
-<section class="section" id="terminal">
-<div class="wrap">
-  <h2 class="section-title">NEXORA <span class="gold">Terminal</span></h2>
-  <p class="section-sub">A central space for market information and coin research.</p>
-  <div class="feature-grid">
-    <div class="feature"><div class="ico">📊</div><h3>Market Overview</h3><p>Browse coin prices, market rankings and daily changes in the live market table above.</p></div>
-    <div class="feature"><div class="ico">📈</div><h3>Price Charts</h3><p>Choose a coin on a market data provider to view detailed historical charts. Advanced embedded charts can be added in a later update.</p></div>
-    <div class="feature"><div class="ico">🧭</div><h3>Coin Research</h3><p>Compare project information and learn what each cryptocurrency is designed to do.</p></div>
-    <div class="feature"><div class="ico">🌡️</div><h3>Market Sentiment</h3><p>Market sentiment tools can help explain broad market mood, but they are not predictions.</p></div>
-    <div class="feature"><div class="ico">⭐</div><h3>Watchlist</h3><p>Keep a personal list of coins to follow. This version provides the market search; saved accounts are not enabled.</p></div>
-    <div class="feature"><div class="ico">🔔</div><h3>Price Alerts</h3><p>Price alerts need a notification service or backend and are planned for a future connected version.</p></div>
-  </div>
-</div>
-</section>
-
-<section class="section" id="academy">
-<div class="wrap">
-  <h2 class="section-title">Crypto <span class="gold">Academy</span></h2>
-  <p class="section-sub">Start with the basics and build your knowledge step by step.</p>
-  <div class="academy-list">
-    <div class="lesson"><strong>₿ What is Bitcoin?</strong><p>Learn about the first widely adopted decentralized cryptocurrency.</p></div>
-    <div class="lesson"><strong>⛓ What is Blockchain?</strong><p>Understand how a distributed digital ledger records transactions.</p></div>
-    <div class="lesson"><strong>🪙 Coins & Tokens</strong><p>Learn the difference between native coins and tokens built on networks.</p></div>
-    <div class="lesson"><strong>👛 Crypto Wallets</strong><p>Learn public addresses, private keys and wallet safety basics.</p></div>
-    <div class="lesson"><strong>🛡 Security Basics</strong><p>Learn about phishing, fake links, seed phrase safety and two-factor authentication.</p></div>
-    <div class="lesson"><strong>📚 Crypto History</strong><p>Explore important milestones in the development of digital assets.</p></div>
-  </div>
-</div>
-</section>
-
-<section class="section" id="tools">
-<div class="wrap">
-  <h2 class="section-title">Crypto <span class="gold">Tools</span></h2>
-  <p class="section-sub">Simple educational tools for calculations and learning.</p>
-  <div class="tools-grid">
-    <div class="card">
-      <h3>Crypto Value Calculator</h3>
-      <label class="small" for="amount">Coin amount</label><input class="field" id="amount" type="number" min="0" step="any" placeholder="e.g. 0.01">
-      <label class="small" for="unitPrice">Price per coin (USD)</label><input class="field" id="unitPrice" type="number" min="0" step="any" placeholder="e.g. 65000">
-      <button class="btn" id="calculateBtn">Calculate value</button><p class="result" id="calcResult"></p>
-    </div>
-    <div class="card">
-      <h3>Crypto Dictionary</h3>
-      <label class="small" for="dictionary">Choose a term</label>
-      <select class="field" id="dictionary">
-        <option value="blockchain">Blockchain</option><option value="wallet">Wallet</option><option value="token">Token</option><option value="mining">Mining</option><option value="stablecoin">Stablecoin</option><option value="marketcap">Market Cap</option>
-      </select>
-      <p class="result" id="definition">Blockchain: a shared digital record maintained across a network of computers.</p>
-    </div>
-  </div>
-  <div class="notice" style="margin-top:15px">Educational information only. Cryptocurrency prices can change rapidly. This website does not provide personalized financial advice or guarantee profits.</div>
-</div>
-</section>
-
-<section class="section" id="premium">
-<div class="wrap">
-  <h2 class="section-title">More <span class="gold">NEXORA Features</span></h2>
-  <p class="section-sub">A growing platform for discovery, learning and research.</p>
-  <div class="feature-grid">
-    <div class="feature"><div class="ico">📰</div><h3>Crypto News Center</h3><p>News feed integration can be connected through a trusted news API.</p></div>
-    <div class="feature"><div class="ico">🌍</div><h3>Global Market View</h3><p>Explore market data and major crypto ecosystem trends.</p></div>
-    <div class="feature"><div class="ico">🧮</div><h3>Profit & Loss Learning</h3><p>Practice simple hypothetical calculations without connecting an exchange.</p></div>
-    <div class="feature"><div class="ico">🌙</div><h3>Premium Theme</h3><p>Consistent dark surfaces, gold accents, clean typography and responsive layout.</p></div>
-    <div class="feature"><div class="ico">📩</div><h3>Feedback & Contact</h3><p>Provide a contact destination later, such as a dedicated email or form service.</p></div>
-    <div class="feature"><div class="ico">🔐</div><h3>Privacy First</h3><p>No account sign-in is required in this static version. Avoid entering passwords or sensitive information.</p></div>
-  </div>
-</div>
-</section>
-
-<section class="section" id="founder">
-<div class="wrap">
-  <div class="card" style="text-align:center;padding:38px 20px;border-color:#d8b66b55">
-    <div class="eyebrow">About the Founder</div>
-    <h2 style="font-size:34px;color:var(--gold);letter-spacing:3px;margin:17px 0 7px">MD NABIL</h2>
-    <p style="margin:0;color:#d8dce4">Founder & Creator of NEXORA CRYPTO</p>
-    <p class="muted" style="max-width:520px;margin:14px auto 0;line-height:1.7">Building a vision for the future of digital knowledge, cryptocurrency education and technology.</p>
-  </div>
-</div>
-</section>
+ </section>
+ <footer class="footer"><b>NEXORA CRYPTO & AI</b> · Explore. Learn. Understand.<br>© <span id="year"></span> NEXORA. All rights reserved.<br>Market data may be delayed, incomplete or unavailable. Nothing on this website is financial advice. Digital assets are volatile and may involve significant risk. Always verify information from reliable sources.</footer>
 </main>
-
-<footer>
-<div class="wrap footer-inner">
-  <div><div class="brand">NEXORA CRYPTO & AI</div><p class="small">Explore. Learn. Understand.</p></div>
-  <div class="footer-links"><a href="#home">Home</a><a href="#assistant">AI Assistant</a><a href="#market">Market</a><a href="#academy">Academy</a><a href="#founder">Founder</a></div>
-  <div class="small">© <span id="year"></span> NEXORA CRYPTO. All rights reserved.</div>
 </div>
-</footer>
-
+<div class="modal hidden" id="coinModal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="coinModalContent"></div></div></div>
+<div class="toast hidden" id="toast"></div>
 <script>
-"use strict";
-const $ = (id) => document.getElementById(id);
-
-// Security gate: only checks browser-visible basics; it is not a malware scanner.
-(function securityCheck(){
-  const secure = location.protocol === "https:" || location.hostname === "localhost";
-  $("httpsCheck").textContent = secure ? "Secure connection" : "Not HTTPS";
-  $("httpsCheck").style.color = secure ? "var(--green)" : "var(--red)";
-  const browserOK = !!(window.fetch && window.Promise && document.querySelector);
-  $("browserCheck").textContent = browserOK ? "Supported" : "Limited";
-  $("browserCheck").style.color = browserOK ? "var(--green)" : "var(--red)";
-  const pageOK = !!document.querySelector("main") && !!document.querySelector("footer");
-  $("pageCheck").textContent = pageOK ? "Basic check passed" : "Check failed";
-  $("pageCheck").style.color = pageOK ? "var(--green)" : "var(--red)";
-  $("enterBtn").textContent = "Enter NEXORA";
-  $("enterBtn").disabled = !browserOK || !pageOK;
-  $("enterBtn").addEventListener("click", () => $("securityGate").classList.add("hidden"));
-})();
-
-$("year").textContent = new Date().getFullYear();
-$("menuBtn").addEventListener("click", () => $("navlinks").classList.toggle("open"));
-document.querySelectorAll("#navlinks a").forEach(a => a.addEventListener("click", () => $("navlinks").classList.remove("open")));
-
-// Built-in FAQ assistant. Connect a secure backend for full generative AI.
-const answers = [
-  {keys:["who created","who made","founder","creator","তৈরি","বানিয়েছে","ফাউন্ডার"],answer:"NEXORA CRYPTO was created by MD NABIL, Founder & Creator of the NEXORA project. The underlying AI model, if connected later, may be provided by a separate AI company."},
-  {keys:["bitcoin","বিটকয়েন","বিট কয়েন"],answer:"Bitcoin (BTC) is a decentralized digital currency introduced in 2009. It uses a blockchain to record transactions. Its price can be volatile, so learn about risks before making financial decisions."},
-  {keys:["blockchain","ব্লকচেইন"],answer:"A blockchain is a shared digital ledger. Transactions are grouped into blocks and linked in sequence, making the record difficult to alter without network agreement."},
-  {keys:["crypto","cryptocurrency","ক্রিপ্টো"],answer:"Cryptocurrency is a type of digital asset that can use cryptography and distributed networks. Different projects have different designs, risks and uses."},
-  {keys:["wallet","ওয়ালেট"],answer:"A crypto wallet helps you manage keys used to access digital assets. Never share your recovery phrase or private key with anyone."},
-  {keys:["token","টোকেন"],answer:"A token is a digital asset issued on an existing blockchain network. A coin usually refers to the native asset of its own blockchain."},
-  {keys:["mining","মাইনিং"],answer:"In proof-of-work systems such as Bitcoin, mining uses computing power to help validate blocks and secure the network."},
-  {keys:["nexora","নেক্সোরা"],answer:"NEXORA CRYPTO & AI is an educational crypto information project created by MD NABIL."},
-  {keys:["hello","hi","হ্যালো","আসসালামু"],answer:"Hello! Welcome to NEXORA. Ask me about Bitcoin, blockchain, wallets or crypto terms."}
-];
-function getAnswer(q){
-  const text=q.toLowerCase();
-  const found=answers.find(item=>item.keys.some(k=>text.includes(k)));
-  if(found) return found.answer;
-  if(text.includes("price")||text.includes("দাম")) return "You can check the Top 50 live market table on this page. Market data depends on the external CoinGecko public API.";
-  return "I’m the NEXORA built-in knowledge assistant. I can answer a limited set of questions about NEXORA and basic crypto topics. For open-ended answers, live research, coding and advanced translation, the secure AI API backend must be connected.";
-}
-function addBubble(text,who){
-  const el=document.createElement("div");el.className="bubble "+(who==="user"?"user":"");el.textContent=text;
-  $("chatlog").appendChild(el);$("chatlog").scrollTop=$("chatlog").scrollHeight;
-}
-function sendMessage(value){
-  const q=(value||$("chatInput").value).trim();if(!q)return;
-  addBubble(q,"user");$("chatInput").value="";
-  setTimeout(()=>addBubble(getAnswer(q),"bot"),180);
-}
-$("sendBtn").addEventListener("click",()=>sendMessage());
-$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
-document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>sendMessage(b.dataset.prompt)));
-if("speechSynthesis" in window){
-  const voiceOut=document.createElement("button");voiceOut.className="chip";voiceOut.textContent="🔊 Read last answer";
-  voiceOut.addEventListener("click",()=>{const bubbles=document.querySelectorAll("#chatlog .bubble");if(bubbles.length){const utter=new SpeechSynthesisUtterance(bubbles[bubbles.length-1].textContent);speechSynthesis.speak(utter)}});
-  document.querySelector(".quick").appendChild(voiceOut);
-}
-$("voiceBtn").addEventListener("click",()=>{
-  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Recognition){$("aiStatus").textContent="Voice input is not supported by this browser. Try a supported browser.";return}
-  const rec=new Recognition();rec.lang="en-US";rec.onresult=e=>{const said=e.results[0][0].transcript;$("chatInput").value=said;sendMessage(said)};rec.onerror=()=>{$("aiStatus").textContent="Voice input could not start. Check microphone permission."};rec.start();
-});
-
-// Top 50 market data
-const marketBody=$("marketBody");
-let marketCoins=[];
-const money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:n<1?6:2}).format(n);
-const compact=n=>new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2}).format(n);
-function renderMarket(){
-  const term=$("coinSearch").value.trim().toLowerCase();
-  const filtered=marketCoins.filter(c=>c.name.toLowerCase().includes(term)||c.symbol.toLowerCase().includes(term));
-  if(!filtered.length){marketBody.innerHTML='<tr><td colspan="5" class="loading">No matching coin found.</td></tr>';return}
-  marketBody.innerHTML="";
-  filtered.forEach((c,i)=>{
-    const tr=document.createElement("tr");
-    const change=Number(c.price_change_percentage_24h||0);
-    const td1=document.createElement("td");td1.textContent=String(c.market_cap_rank||i+1);
-    const td2=document.createElement("td");
-    const wrap=document.createElement("div");wrap.className="coin-name";
-    const img=document.createElement("img");img.src=c.image;img.alt="";img.loading="lazy";img.onerror=()=>{img.style.display="none"};
-    const name=document.createElement("span");name.textContent=c.name+" ("+c.symbol.toUpperCase()+")";
-    wrap.append(img,name);td2.append(wrap);
-    const td3=document.createElement("td");td3.textContent=money(c.current_price);
-    const td4=document.createElement("td");td4.textContent=(change>=0?"+":"")+change.toFixed(2)+"%";td4.className=change>=0?"positive":"negative";
-    const td5=document.createElement("td");td5.textContent="$"+compact(c.market_cap||0);
-    [td1,td2,td3,td4,td5].forEach(td=>tr.append(td));marketBody.append(tr);
-  });
-}
+const API='https://api.coingecko.com/api/v3';
+const ids='bitcoin,ethereum,tether,binancecoin,ripple,solana,usd-coin,tron,dogecoin,cardano,bitcoin-cash,chainlink,stellar,hedera,avalanche-2,shiba-inu,toncoin,polkadot,uniswap, litecoin,near,aptos,cosmos,ethereum-classic,monero,arbitrum,optimism, vechain,filecoin, internet-computer, aave, maker, algorand,kaspa,render-token,pepe,injective,celestia,sei-network, bonk,floki,immutable-x,theta-token,tezos,elrond,quant-network,flow, eos, sandbox, decentraland'.replaceAll(' ','');
+let coins=[], chartDays=1, selectedCoin='bitcoin', lastAnswer='';
+const $=id=>document.getElementById(id);
+const fmt=n=>n==null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:n<1?6:2}).format(n);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function navTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});$('sidebar').classList.remove('open');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>navTo(b.dataset.go));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>navTo(b.dataset.jump));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+$('year').textContent=new Date().getFullYear();
+setTimeout(()=>{$('securityStatus').textContent='Access interface ready';setTimeout(()=>$('security').classList.add('done'),250)},4700);
 async function loadMarket(){
-  $("marketStatus").textContent="Loading market data…";
-  $("refreshMarket").disabled=true;
-  try{
-    const url="https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=50&page=1&sparkline=false&price_change_percentage=24h";
-    const response=await fetch(url,{headers:{"accept":"application/json"}});
-    if(!response.ok) throw new Error("Market API returned "+response.status);
-    const data=await response.json();
-    if(!Array.isArray(data)||!data.length) throw new Error("No market data received");
-    marketCoins=data;renderMarket();
-    $("marketStatus").textContent="Updated: "+new Date().toLocaleString()+" · Source: CoinGecko · API availability and rate limits may vary.";
-  }catch(err){
-    marketBody.innerHTML='<tr><td colspan="5" class="loading">Live market data is temporarily unavailable. Please try Refresh later.</td></tr>';
-    $("marketStatus").textContent="Could not load market data. Check your connection or try again later. "+err.message;
-  }finally{$("refreshMarket").disabled=false}
+ $('marketMessage').textContent='Loading market data...';
+ try{
+  const url=API+'/coins/markets?vs_currency=usd&ids='+encodeURIComponent(ids)+'&order=market_cap_desc&per_page=50&page=1&sparkline=false&price_change_percentage=24h';
+  const r=await fetch(url);if(!r.ok)throw new Error('API response '+r.status);
+  coins=await r.json();if(!coins.length)throw new Error('No coin data');
+  renderCoins();renderHeatmap();updateStats();$('updatedAt').textContent='Updated '+new Date().toLocaleTimeString();$('marketMessage').textContent='Data loaded. Public API limits may apply; prices can be delayed.';
+ }catch(e){$('marketMessage').textContent='Could not load live data right now. The free public API may be rate-limited. Please try again later.';if(!coins.length)$('coinList').innerHTML='<div class="muted small">Market data unavailable. Try Refresh in a little while.</div>'}
 }
-$("refreshMarket").addEventListener("click",loadMarket);
-$("coinSearch").addEventListener("input",renderMarket);
-loadMarket();
-
-// Educational calculator
-$("calculateBtn").addEventListener("click",()=>{
-  const amount=Number($("amount").value),price=Number($("unitPrice").value);
-  if(!Number.isFinite(amount)||!Number.isFinite(price)||amount<0||price<0){$("calcResult").textContent="Enter valid non-negative numbers.";return}
-  $("calcResult").textContent="Estimated value: "+money(amount*price);
-});
-const definitions={
- blockchain:"Blockchain: a shared digital record maintained across a network of computers.",
- wallet:"Wallet: a tool that manages keys used to access digital assets. Keep recovery phrases private.",
- token:"Token: a digital asset issued on an existing blockchain network.",
- mining:"Mining: in proof-of-work networks, computing work helps validate blocks and secure the network.",
- stablecoin:"Stablecoin: a crypto asset designed to track the value of another asset, often a currency. It still carries risks.",
- marketcap:"Market Cap: a project's circulating supply multiplied by its current market price."
-};
-$("dictionary").addEventListener("change",()=>{$("definition").textContent=definitions[$("dictionary").value]});
+function renderCoins(){
+ const q=$('coinSearch').value.toLowerCase();const filtered=coins.filter(c=>c.name.toLowerCase().includes(q)||c.symbol.toLowerCase().includes(q));
+ const shown=($('showMore').dataset.all==='yes'||q)?filtered:filtered.slice(0,10);
+ $('coinList').innerHTML=shown.map(c=>`<div class="coin-row" data-coin="${c.id}"><img src="${c.image}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div class="coin-name"><b>${esc(c.name)}</b><small>${c.symbol.toUpperCase()} · #${c.market_cap_rank||'—'}</small></div><div class="coin-price">$${fmt(c.current_price)}</div><div class="change ${c.price_change_percentage_24h>=0?'positive':'negative'}">${c.price_change_percentage_24h==null?'—':(c.price_change_percentage_24h>=0?'+':'')+fmt(c.price_change_percentage_24h)+'%'}</div></div>`).join('')||'<div class="muted small">No matching coins.</div>';
+ document.querySelectorAll('.coin-row').forEach(el=>el.onclick=()=>showCoin(el.dataset.coin));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+$('coinSearch').addEventListener('input',renderCoins);
+$('showMore').onclick=()=>{$('showMore').dataset.all=$('showMore').dataset.all==='yes'?'no':'yes';$('showMore').textContent=$('showMore').dataset.all==='yes'?'Show first 10':'Show all 50';renderCoins()};
+function updateStats(){const cap=coins.reduce((a,c)=>a+(c.market_cap||0),0);const avg=coins.reduce((a,c)=>a+(c.price_change_percentage_24h||0),0)/(coins.length||1);$('totalCap').textContent='$'+fmt(cap/1e12)+'T';$('marketMove').textContent=(avg>=0?'+':'')+fmt(avg)+'%';$('marketMove').className=avg>=0?'positive':'negative';const btc=coins.find(c=>c.id==='bitcoin');if(btc)$('btcPrice').textContent='$'+fmt(btc.current_price);$('compareResult').textContent='Choose coins and compare after data loads.'}
+function renderHeatmap(){const list=coins.slice(0,25);$('heatmapGrid').innerHTML=list.map(c=>`<div class="heat ${(c.price_change_percentage_24h||0)<0?'down':''}"><b>${c.symbol.toUpperCase()}</b><small>${(c.price_change_percentage_24h||0)>=0?'+':''}${fmt(c.price_change_percentage_24h)}%</small></div>`).join('')}
+async function showCoin(id){const c=coins.find(x=>x.id===id);if(!c)return;selectedCoin=id;const saved=getWatch();$('coinModalContent').innerHTML=`<div class="coin-detail"><img src="${c.image}" alt=""><div><h3 style="margin:0">${esc(c.name)} (${c.symbol.toUpperCase()})</h3><span class="muted small">Market rank #${c.market_cap_rank||'—'}</span></div></div><h2 class="gold">$${fmt(c.current_price)}</h2><div class="grid" style="grid-template-columns:1fr 1fr"><div class="stat"><label>24H Change</label><strong class="${c.price_change_percentage_24h>=0?'positive':'negative'}">${fmt(c.price_change_percentage_24h)}%</strong></div><div class="stat"><label>Market Cap</label><strong>$${fmt(c.market_cap)}</strong></div><div class="stat"><label>24H High</label><strong>$${fmt(c.high_24h)}</strong></div><div class="stat"><label>24H Low</label><strong>$${fmt(c.low_24h)}</strong></div></div><button class="btn primary" id="saveCoin" style="margin-top:15px">${saved.includes(id)?'★ Saved — remove':'☆ Add to Watchlist'}</button><button class="btn" id="chartThis" style="margin:15px 0 0 7px">View Chart</button><p class="chart-note">Data is indicative and may be delayed. It is not a trading signal.</p>`;$('coinModal').classList.remove('hidden');$('saveCoin').onclick=()=>{let w=getWatch();w=w.includes(id)?w.filter(x=>x!==id):[...w,id];localStorage.setItem('nexoraWatch',JSON.stringify(w));renderWatch();showCoin(id)};$('chartThis').onclick=()=>{$('coinModal').classList.add('hidden');$('chartCoin').value=id;navTo('charts');loadChart()}}
+function getWatch(){try{return JSON.parse(localStorage.getItem('nexoraWatch')||'[]')}catch{return[]}}
+function renderWatch(){const w=getWatch();const list=coins.filter(c=>w.includes(c.id));$('watchlistContent').innerHTML=list.length?list.map(c=>`<div class="coin-row" data-watch="${c.id}"><img src="${c.image}" alt=""><div class="coin-name"><b>${esc(c.name)}</b><small>${c.symbol.toUpperCase()}</small></div><div class="coin-price">$${fmt(c.current_price)}</div><div class="change ${c.price_change_percentage_24h>=0?'positive':'negative'}">${fmt(c.price_change_percentage_24h)}%</div></div>`).join(''):'No coins saved yet. Open a coin and choose Add to Watchlist.';document.querySelectorAll('[data-watch]').forEach(e=>e.onclick=()=>showCoin(e.dataset.watch))}
+$('closeModal').onclick=()=>$('coinModal').classList.add('hidden');$('coinModal').onclick=e=>{if(e.target===$('coinModal'))$('coinModal').classList.add('hidden')};
+async function loadChart(){const id=$('chartCoin').value;$('chartStatus').textContent='Loading price history...';try{const r=await fetch(`${API}/coins/${id}/market_chart?vs_currency=usd&days=${chartDays}`);if(!r.ok)throw Error();const d=await r.json();drawChart(d.prices||[]);$('chartStatus').textContent=`Showing ${chartDays===1?'24 hours':chartDays+' days'} of price history. Data from CoinGecko.`}catch{$('chartStatus').textContent='Chart data unavailable right now. Try again later.'}}
+function drawChart(points){const canvas=$('priceChart'),ctx=canvas.getContext('2d'),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.scale(dpr,dpr);const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);if(points.length<2)return;const vals=points.map(p=>p[1]),min=Math.min(...vals),max=Math.max(...vals),pad=18;ctx.strokeStyle='#263446';ctx.lineWidth=1;for(let i=0;i<4;i++){let y=pad+i*(h-2*pad)/3;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}const gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'rgba(0,200,255,.25)');gradient.addColorStop(1,'rgba(0,200,255,0)');ctx.beginPath();points.forEach((p,i)=>{const x=i*(w/(points.length-1)),y=h-pad-((p[1]-min)/(max-min||1))*(h-2*pad);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.lineWidth=2.5;ctx.strokeStyle='#00c8ff';ctx.stroke();ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();ctx.fillStyle='#9aa8ba';ctx.font='10px sans-serif';ctx.fillText('$'+fmt(max),5,12);ctx.fillText('$'+fmt(min),5,h-4)}
+document.querySelectorAll('[data-days]').forEach(b=>b.onclick=()=>{chartDays=+b.dataset.days;document.querySelectorAll('[data-days]').forEach(x=>x.classList.toggle('active',x===b));loadChart()});$('loadChart').onclick=loadChart;
+$('refreshBtn').onclick=()=>{loadMarket();toast('Refreshing market data...')};$('marketRefresh').onclick=()=>{loadMarket();toast('Refreshing...')};
+function answer(q){const s=q.toLowerCase();if(/who (made|created)|creator|founder|কে তৈরি|প্রতিষ্ঠাতা|তৈরি করেছে/.test(s))return'NEXORA CRYPTO & AI-এর প্রতিষ্ঠাতা ও নির্মাতা MD NABIL। এই ওয়েবসাইটটি লক্ষ্মীপুর, বাংলাদেশ থেকে তৈরি করা হয়েছে।';if(/nexora/.test(s))return'NEXORA CRYPTO & AI একটি স্বাধীন crypto learning ও market information project। এর লক্ষ্য হলো সহজভাবে ক্রিপ্টো ও blockchain শেখার সুযোগ দেওয়া।';if(/bitcoin|বিটকয়েন|btc/.test(s))return'Bitcoin (BTC) হলো ২০০৯ সালে চালু হওয়া একটি decentralized digital currency network। এর সর্বোচ্চ সরবরাহ ২১ মিলিয়ন BTC হিসেবে নির্ধারিত।';if(/blockchain|ব্লকচেইন/.test(s))return'Blockchain হলো একটি shared digital ledger, যেখানে তথ্য block আকারে সংরক্ষিত ও পরস্পরের সঙ্গে যুক্ত থাকে।';if(/market.?cap|মার্কেট ক্যাপ/.test(s))return'Market Cap সাধারণত বর্তমান দাম × circulating supply দিয়ে হিসাব করা হয়। এটি কোনো কয়েনে মোট বিনিয়োগ করা অর্থের সমান নয়।';if(/ethereum|ইথেরিয়াম|eth/.test(s))return'Ethereum একটি blockchain platform, যা smart contract ও decentralized application চালাতে ব্যবহৃত হয়। এর native asset হলো ETH।';if(/binance coin|bnb/.test(s))return'BNB হলো BNB Chain ecosystem-এর native crypto asset। এর ব্যবহার ও নিয়ম সময়ের সঙ্গে বদলাতে পারে।';if(/xrp|ripple/.test(s))return'XRP হলো XRP Ledger-এর সঙ্গে সম্পর্কিত digital asset। এটি দ্রুত value transfer-এর ব্যবহারের জন্য পরিচিত।';if(/tron|trx/.test(s))return'TRON হলো একটি blockchain network; TRX হলো এর native token।';if(/stablecoin/.test(s))return'Stablecoin এমন crypto asset, যা সাধারণত USD-এর মতো কোনো reference value অনুসরণ করার জন্য তৈরি হয়। এর ঝুঁকি ও backing যাচাই করা জরুরি।';if(/wallet|ওয়ালেট/.test(s))return'Crypto wallet private key বা recovery phrase ব্যবহার করে digital asset নিয়ন্ত্রণের সুযোগ দেয়। Recovery phrase কাউকে দেবে না।';if(/mining|মাইনিং/.test(s))return'Mining হলো কিছু proof-of-work blockchain-এ transaction যাচাই ও network secure করার computational process।';if(/hello|hi|হ্যালো|আসসালামু/.test(s))return'হ্যালো! আমি NEXORA AI demo assistant। কী জানতে চাও?';return'এই বিষয়ে আমার স্থানীয় জ্ঞানভান্ডারে এখনো পর্যাপ্ত তথ্য নেই। তুমি Bitcoin, Blockchain, Market Cap, Ethereum, TRON, Wallet বা NEXORA সম্পর্কে প্রশ্ন করতে পারো।'}
+function addBubble(t,who){const b=document.createElement('div');b.className='bubble '+(who||'');b.textContent=t;$('chatbox').appendChild(b);$('chatbox').scrollTop=$('chatbox').scrollHeight}
+function send(){const q=$('chatInput').value.trim();if(!q)return;addBubble(q,'user');$('chatInput').value='';lastAnswer=answer(q);setTimeout(()=>addBubble(lastAnswer,''),180)}
+$('sendChat').onclick=send;$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')send()});document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>{$('chatInput').value=b.dataset.question;send()});
+$('voiceOut').onclick=()=>{if(!lastAnswer){toast('Ask a question first.');return}if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastAnswer);u.lang=/[\u0980-\u09FF]/.test(lastAnswer)?'bn-BD':'en-US';speechSynthesis.speak(u)}else toast('Voice output is not supported in this browser.')};
+$('voiceIn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice input is not supported in this browser.');return}const rec=new SR();rec.lang='bn-BD';rec.onresult=e=>{$('chatInput').value=e.results[0][0].transcript;send()};rec.onerror=()=>toast('Could not hear clearly. Try again.');rec.start();toast('Listening...')};
+$('calculate').onclick=()=>{const c=coins.find(x=>x.id===$('calcCoin').value),a=Number($('calcAmount').value);$('calcResult').textContent=c&&a>=0?'Estimated value: $'+fmt(c.current_price*a):'Load market data and enter an amount.'};
+$('percentCalc').onclick=()=>{const a=Number($('percentA').value),b=Number($('percentB').value);$('percentResult').textContent='Result: '+fmt(a*b/100)};
+const defs={blockchain:'A shared digital ledger that records transactions in linked blocks.',wallet:'A tool for managing keys that control access to crypto assets.',mining:'A computational process used by proof-of-work networks to help secure transactions.',stablecoin:'A crypto asset designed to track a reference value, often a currency.',marketcap:'Current asset price multiplied by circulating supply.',token:'A digital asset issued on an existing blockchain.'};
+$('dictionary').onchange=()=>{$('dictionaryResult').textContent=defs[$('dictionary').value]};
+function compare(){const a=coins.find(c=>c.id===$('compareA').value),b=coins.find(c=>c.id===$('compareB').value);$('compareResult').textContent=a&&b?`${a.name}: $${fmt(a.current_price)} · ${b.name}: $${fmt(b.current_price)}`:'Market data not loaded.'}
+$('compareA').onchange=compare;$('compareB').onchange=compare;
+const questions=[['What does BTC stand for?',['Bitcoin','Block Token Coin','Basic Trade Credit'],0,'Correct! BTC is the ticker symbol for Bitcoin.'],['What is a blockchain?',['A shared digital ledger','A bank account','A phone app'],0,'Correct! A blockchain is a shared digital ledger.'],['What should you never share?',['Recovery phrase','Public coin name','Market chart'],0,'Correct! Keep your recovery phrase private.'],['What is market cap commonly based on?',['Price × circulating supply','Daily volume only','Wallet count'],0,'Correct! Market cap is commonly price multiplied by circulating supply.']];
+let qi=0;function drawQuiz(){const q=questions[qi];$('quizQuestion').textContent=q[0];$('quizOptions').innerHTML=q[1].map((v,i)=>`<button class="chip" data-answer="${i}">${v}</button>`).join('');$('quizFeedback').textContent='';document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{$('quizFeedback').textContent=+b.dataset.answer===q[2]?q[3]:'Not quite. Try another answer or read the Academy lesson.';document.querySelectorAll('[data-answer]').forEach(x=>x.disabled=true)})}
+$('nextQuiz').onclick=()=>{qi=(qi+1)%questions.length;drawQuiz()};drawQuiz();
+window.addEventListener('resize',()=>{if($('chartStatus').textContent.includes('Showing'))loadChart()});
+loadMarket();renderWatch();setTimeout(()=>{if(coins.length)loadChart()},1800);
 </script>
 </body>
   </html>
